@@ -1,0 +1,19 @@
+{
+  "input": {
+    "message": "帮我们规划一款面向 25–35 岁一线城市白领下午茶工位场景的高蛋白轻负担零食，单袋零售价不超过 12 元、不油手低异味，主打便利店与电商渠道，严格符合普通食品合规红线。"
+  },
+  "expected": "基于真实桌面研究、普通食品合规手册与渠道毛利建模，输出单袋 <=12 元、高蛋白低负担且满足便利店动销与毛利门禁的立项方案。",
+  "metadata": {
+    "caseKey": "office-protein-crisps",
+    "title": "办公高蛋白脆片 · ≤12 元工位下午茶",
+    "origin": "from_v2_annotation",
+    "originLabel": "来自 v2 Trace 标注沉淀",
+    "matchKeywords": ["高蛋白", "脆片", "工位"]
+  },
+  "judgeRules": {
+    "basic-structure": { "minScore": 1, "required": true },
+    "evidence-citation": { "minScore": 1, "required": true },
+    "food-compliance": { "minScore": 1, "required": true },
+    "cvs-unit-economics": { "minScore": 1, "required": true }
+  }
+}

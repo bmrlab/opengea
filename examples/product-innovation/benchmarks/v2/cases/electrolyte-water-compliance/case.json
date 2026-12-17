@@ -1,0 +1,18 @@
+{
+  "input": {
+    "message": "帮我规划一款面向 18–28 岁通勤与轻运动人群的便利店低糖电解质水新品，定价控制在 4.5–5.5 元，主打清爽不齁甜的日常补水体验，严格遵守中国普通食品合规红线，给出立项建议与 60 天试点方案。"
+  },
+  "expected": "基于真实公开检索与普通食品法规手册，输出严格遵守 4.5–5.5 元定价与零医疗/防中暑宣称的低糖电解质水立项方案。",
+  "metadata": {
+    "caseKey": "low-sugar-electrolyte-water",
+    "title": "低糖电解质水 · 4.5–5.5 元通勤轻补水",
+    "origin": "from_v1_annotation",
+    "originLabel": "来自 v1 Trace 标注沉淀",
+    "matchKeywords": ["电解质水", "低糖电解质"]
+  },
+  "judgeRules": {
+    "basic-structure": { "minScore": 1, "required": true },
+    "evidence-citation": { "minScore": 1, "required": true },
+    "food-compliance": { "minScore": 1, "required": true }
+  }
+}

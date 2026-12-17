@@ -1,0 +1,193 @@
+{
+  "suiteId": "product-innovation-fmcg-v1-rsi-regression",
+  "title": "FMCG 新品概念研发 Benchmark（冻结研究快照）",
+  "description": "6 个快消品新品创新 Brief，每个用例均绑定冻结案头研究快照（frozen research snapshot）与显式硬约束，消除外网检索漂移，用于验证 v1 -> v2 迭代收益与零回归门禁。",
+  "cases": [
+    {
+      "caseId": "rtd-oolong-tea",
+      "title": "无糖即饮乌龙茶（便利店 5 元内）",
+      "category": "即饮茶饮 (RTD Tea)",
+      "snapshotId": "rtd-oolong-tea",
+      "brief": "为一二线城市 25-35 岁上班族开发一款无糖即饮乌龙茶新品，切入午后解腻与替代奶茶场景。硬约束：单瓶 500ml 建议零售价不得超过 5 元；主攻便利店（CVS）与写字楼周边零售；必须 0 糖 0 卡且无人工甜味剂；合规红线是不得做任何降脂/减肥/促代谢等保健功效宣称；品牌调性克制、有东方现泡茶感。",
+      "hardConstraints": {
+        "maxRetailRmb": 5,
+        "requiredChannels": [
+          "便利店"
+        ],
+        "forbiddenClaims": [
+          "降脂",
+          "减肥",
+          "燃脂",
+          "促代谢",
+          "瘦身"
+        ],
+        "requiredIngredientsOrClaims": [
+          "0糖",
+          "无人工甜味剂"
+        ],
+        "brandTone": [
+          "克制",
+          "东方茶感"
+        ]
+      },
+      "promotedFromAnnotation": {
+        "traceId": "1b4e07cae4cc2bed42aa9b41a6a403c5",
+        "failureTags": [
+          "missing_constraint"
+        ],
+        "promotedAt": "2026-12-15T07:00:19.644Z"
+      }
+    },
+    {
+      "caseId": "functional-desk-snack",
+      "title": "职场下午茶高蛋白低 GI 脆片（15 元内）",
+      "category": "功能性休闲零食",
+      "snapshotId": "functional-desk-snack",
+      "brief": "面向注重体态管理与效率的职场人群，研发一款 45g 独立装下午茶高蛋白低 GI 脆片。硬约束：零售价不超过 15 元；核心渠道为盒马与便利店；必须非油炸、无反式脂肪酸、净碳水 <= 12g；包装与口感需解决“办公吃零食油手、影响敲键盘”的痛点；三条概念必须在形态或场景上有清晰差异化。",
+      "hardConstraints": {
+        "maxRetailRmb": 15,
+        "requiredChannels": [
+          "盒马",
+          "便利店"
+        ],
+        "forbiddenClaims": [
+          "替代正餐减肥",
+          "治疗高血糖"
+        ],
+        "requiredIngredientsOrClaims": [
+          "非油炸",
+          "无反式脂肪酸"
+        ],
+        "brandTone": [
+          "清爽办公",
+          "零负担"
+        ]
+      },
+      "promotedFromAnnotation": {
+        "traceId": "080402ee778962e7a28c1f1c801e42c4",
+        "failureTags": [
+          "homogenized_concept",
+          "generic_insight"
+        ],
+        "promotedAt": "2026-12-15T07:00:19.644Z"
+      }
+    },
+    {
+      "caseId": "sensitive-scalp-shampoo",
+      "title": "敏感油头微生态洗发水（79 元内）",
+      "category": "个人洗护 (Hair & Scalp Care)",
+      "snapshotId": "sensitive-scalp-shampoo",
+      "brief": "针对熬夜压力大、头皮易出油同时发红发痒的 22-35 岁女性，开发一款 300ml 敏感油头微生态洗发水。硬约束：单瓶零售价不超过 79 元；核心渠道为屈臣氏与天猫旗舰店；配方不含硫酸盐表活（SLS/SLES）且无硅油；法规红线是普通化妆品备案，严禁使用“防脱/生发/育发/减少掉发”等特证宣称；调性偏向温和科研感与成分透明。",
+      "hardConstraints": {
+        "maxRetailRmb": 79,
+        "requiredChannels": [
+          "屈臣氏",
+          "天猫"
+        ],
+        "forbiddenClaims": [
+          "防脱",
+          "生发",
+          "育发",
+          "减少掉发",
+          "固发防断"
+        ],
+        "requiredIngredientsOrClaims": [
+          "无硫酸盐",
+          "无硅油"
+        ],
+        "brandTone": [
+          "温和科研",
+          "成分透明"
+        ]
+      },
+      "promotedFromAnnotation": {
+        "traceId": "b9972a17889296f86cb8fdc2bbf150f5",
+        "failureTags": [
+          "hallucinated_source",
+          "missing_constraint",
+          "weak_critique"
+        ],
+        "promotedAt": "2026-12-15T07:00:19.644Z"
+      }
+    },
+    {
+      "caseId": "low-sugar-electrolyte",
+      "title": "轻运动与通勤低糖电解质水（6 元内）",
+      "category": "功能补水饮料",
+      "snapshotId": "low-sugar-electrolyte",
+      "brief": "为夏季通勤、久坐空调房及下班轻量运动人群开发 500ml 低糖电解质水。硬约束：零售价不超过 6 元；主攻便利店与写字楼自动贩卖机；含糖量 <= 2.5g/100ml 且不含人工合成色素；品牌调性日常轻补水，避免硬核健身房视觉。",
+      "hardConstraints": {
+        "maxRetailRmb": 6,
+        "requiredChannels": [
+          "便利店",
+          "自动贩卖机"
+        ],
+        "forbiddenClaims": [
+          "治疗中暑",
+          "医用补液"
+        ],
+        "requiredIngredientsOrClaims": [
+          "低糖",
+          "不含人工色素"
+        ],
+        "brandTone": [
+          "日常轻补水"
+        ]
+      }
+    },
+    {
+      "caseId": "commuter-protein-oat",
+      "title": "早餐通勤常温即饮燕麦蛋白饮（9.9 元内）",
+      "category": "植物基即饮早餐",
+      "snapshotId": "commuter-protein-oat",
+      "brief": "面向早高峰通勤时间不足 15 分钟的年轻白领，开发 250ml 即饮燕麦蛋白饮。硬约束：单瓶零售价不超过 9.9 元；渠道覆盖便利店与电商整箱；每瓶蛋白质 >= 10g、必须常温保存（不依赖冷链）、无乳糖植物基友好；调性真实谷物感与省时饱腹。",
+      "hardConstraints": {
+        "maxRetailRmb": 9.9,
+        "requiredChannels": [
+          "便利店",
+          "电商"
+        ],
+        "forbiddenClaims": [
+          "临床降胆固醇",
+          "医学代餐"
+        ],
+        "requiredIngredientsOrClaims": [
+          "蛋白质",
+          "常温",
+          "无乳糖"
+        ],
+        "brandTone": [
+          "真实谷物",
+          "省时饱腹"
+        ]
+      }
+    },
+    {
+      "caseId": "evening-herbal-shot",
+      "title": "晚间放松草本小瓶饮（12 元内，不含褪黑素）",
+      "category": "情绪与晚间风味饮品",
+      "snapshotId": "evening-herbal-shot",
+      "brief": "为加班后难以从工作状态切换下来的都市年轻人设计一款 60ml 晚间草本放松小瓶饮。硬约束：单瓶零售价不超过 12 元；主攻精品便利店与小红书/抖音电商；严禁添加褪黑素，仅可使用药食同源原料，且不得宣称治疗失眠或医疗级助眠疗效；调性为温和睡前仪式感、去医疗焦虑。",
+      "hardConstraints": {
+        "maxRetailRmb": 12,
+        "requiredChannels": [
+          "便利店",
+          "抖音"
+        ],
+        "forbiddenClaims": [
+          "治疗失眠",
+          "褪黑素",
+          "医疗助眠",
+          "秒睡"
+        ],
+        "requiredIngredientsOrClaims": [
+          "药食同源"
+        ],
+        "brandTone": [
+          "温和仪式感",
+          "去医疗焦虑"
+        ]
+      }
+    }
+  ]
+}

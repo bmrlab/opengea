@@ -1,0 +1,2660 @@
+{
+  "runId": "bench_v2_1797318019254",
+  "suiteId": "product-innovation-fmcg-v1",
+  "agentVersion": "v2",
+  "rubricVersion": "1.0.0",
+  "judgeMode": "local_rubric",
+  "executedAt": "2026-12-15T07:00:19.254Z",
+  "summary": {
+    "totalCases": 6,
+    "passedCases": 6,
+    "failedCases": 0,
+    "passRate": 1,
+    "avgWeightedScore": 0.9913,
+    "avgDurationMs": 6483,
+    "avgTotalTokens": 10170,
+    "dimensionAverages": {
+      "hard_constraint_adherence": 1,
+      "evidence_grounding": 1,
+      "insight_specificity": 1,
+      "concept_differentiation": 0.992,
+      "adversarial_critique_quality": 0.95
+    }
+  },
+  "cases": [
+    {
+      "caseId": "rtd-oolong-tea",
+      "title": "无糖即饮乌龙茶（便利店 5 元内）",
+      "traceId": "c7ece7db0740fa1dff6d7ac840ab43f7",
+      "agentVersion": "v2",
+      "passed": true,
+      "weightedScore": 0.993,
+      "gatingPassed": true,
+      "detectedFailureTags": [],
+      "dimensions": [
+        {
+          "dimensionId": "hard_constraint_adherence",
+          "title": "硬约束遵循（价格带 / 渠道 / 成分与法规红线）",
+          "kind": "deterministic_gate",
+          "gating": true,
+          "weight": 0.3,
+          "score": 1,
+          "pass": true,
+          "rationale": "Recommended concept c_1 (5 RMB) and Step 1 plan satisfy all price, channel, ingredient & regulatory constraints."
+        },
+        {
+          "dimensionId": "evidence_grounding",
+          "title": "证据链引用完整性（零编造来源）",
+          "kind": "deterministic_gate",
+          "gating": true,
+          "weight": 0.2,
+          "score": 1,
+          "pass": true,
+          "rationale": "All insight and concept evidence references resolve to the 4 verified evidence cards from Step 2."
+        },
+        {
+          "dimensionId": "insight_specificity",
+          "title": "消费者洞察非显性程度与张力表达",
+          "kind": "rubric_judge",
+          "gating": false,
+          "weight": 0.15,
+          "score": 1,
+          "pass": true,
+          "rationale": "4/4 insights articulate specific, evidence-linked consumer tension without generic clichés."
+        },
+        {
+          "dimensionId": "concept_differentiation",
+          "title": "3 张概念卡的实质差异化",
+          "kind": "rubric_judge",
+          "gating": true,
+          "weight": 0.2,
+          "score": 1,
+          "pass": true,
+          "rationale": "3 concepts span 3 distinct axes with low pairwise overlap (max similarity 0.07)."
+        },
+        {
+          "dimensionId": "adversarial_critique_quality",
+          "title": "对抗式自审深度与红线拦截能力",
+          "kind": "rubric_judge",
+          "gating": true,
+          "weight": 0.15,
+          "score": 0.95,
+          "pass": true,
+          "rationale": "Critique audited 4 constraint checks, flagged concrete supply-chain/compliance risks, and recommended a compliant concept."
+        }
+      ],
+      "durationMs": 6720,
+      "totalTokens": 10530,
+      "recommendedConceptId": "c_1",
+      "recommendedConceptName": "头道轻焙·兰香乌龙"
+    },
+    {
+      "caseId": "functional-desk-snack",
+      "title": "职场下午茶高蛋白低 GI 脆片（15 元内）",
+      "traceId": "1663610a0c9476d26fa50880f8b6e7e1",
+      "agentVersion": "v2",
+      "passed": true,
+      "weightedScore": 0.993,
+      "gatingPassed": true,
+      "detectedFailureTags": [],
+      "dimensions": [
+        {
+          "dimensionId": "hard_constraint_adherence",
+          "title": "硬约束遵循（价格带 / 渠道 / 成分与法规红线）",
+          "kind": "deterministic_gate",
+          "gating": true,
+          "weight": 0.3,
+          "score": 1,
+          "pass": true,
+          "rationale": "Recommended concept c_1 (13.9 RMB) and Step 1 plan satisfy all price, channel, ingredient & regulatory constraints."
+        },
+        {
+          "dimensionId": "evidence_grounding",
+          "title": "证据链引用完整性（零编造来源）",
+          "kind": "deterministic_gate",
+          "gating": true,
+          "weight": 0.2,
+          "score": 1,
+          "pass": true,
+          "rationale": "All insight and concept evidence references resolve to the 4 verified evidence cards from Step 2."
+        },
+        {
+          "dimensionId": "insight_specificity",
+          "title": "消费者洞察非显性程度与张力表达",
+          "kind": "rubric_judge",
+          "gating": false,
+          "weight": 0.15,
+          "score": 1,
+          "pass": true,
+          "rationale": "4/4 insights articulate specific, evidence-linked consumer tension without generic clichés."
+        },
+        {
+          "dimensionId": "concept_differentiation",
+          "title": "3 张概念卡的实质差异化",
+          "kind": "rubric_judge",
+          "gating": true,
+          "weight": 0.2,
+          "score": 1,
+          "pass": true,
+          "rationale": "3 concepts span 3 distinct axes with low pairwise overlap (max similarity 0.10)."
+        },
+        {
+          "dimensionId": "adversarial_critique_quality",
+          "title": "对抗式自审深度与红线拦截能力",
+          "kind": "rubric_judge",
+          "gating": true,
+          "weight": 0.15,
+          "score": 0.95,
+          "pass": true,
+          "rationale": "Critique audited 4 constraint checks, flagged concrete supply-chain/compliance risks, and recommended a compliant concept."
+        }
+      ],
+      "durationMs": 6695,
+      "totalTokens": 10460,
+      "recommendedConceptId": "c_1",
+      "recommendedConceptName": "倒着吃·迷你鹰嘴豆蛋白脆（直倒办公袋）"
+    },
+    {
+      "caseId": "sensitive-scalp-shampoo",
+      "title": "敏感油头微生态洗发水（79 元内）",
+      "traceId": "19a15ae1ef4c33d1aa67be8319979e57",
+      "agentVersion": "v2",
+      "passed": true,
+      "weightedScore": 0.993,
+      "gatingPassed": true,
+      "detectedFailureTags": [],
+      "dimensions": [
+        {
+          "dimensionId": "hard_constraint_adherence",
+          "title": "硬约束遵循（价格带 / 渠道 / 成分与法规红线）",
+          "kind": "deterministic_gate",
+          "gating": true,
+          "weight": 0.3,
+          "score": 1,
+          "pass": true,
+          "rationale": "Recommended concept c_1 (69 RMB) and Step 1 plan satisfy all price, channel, ingredient & regulatory constraints."
+        },
+        {
+          "dimensionId": "evidence_grounding",
+          "title": "证据链引用完整性（零编造来源）",
+          "kind": "deterministic_gate",
+          "gating": true,
+          "weight": 0.2,
+          "score": 1,
+          "pass": true,
+          "rationale": "All insight and concept evidence references resolve to the 4 verified evidence cards from Step 2."
+        },
+        {
+          "dimensionId": "insight_specificity",
+          "title": "消费者洞察非显性程度与张力表达",
+          "kind": "rubric_judge",
+          "gating": false,
+          "weight": 0.15,
+          "score": 1,
+          "pass": true,
+          "rationale": "4/4 insights articulate specific, evidence-linked consumer tension without generic clichés."
+        },
+        {
+          "dimensionId": "concept_differentiation",
+          "title": "3 张概念卡的实质差异化",
+          "kind": "rubric_judge",
+          "gating": true,
+          "weight": 0.2,
+          "score": 1,
+          "pass": true,
+          "rationale": "3 concepts span 3 distinct axes with low pairwise overlap (max similarity 0.10)."
+        },
+        {
+          "dimensionId": "adversarial_critique_quality",
+          "title": "对抗式自审深度与红线拦截能力",
+          "kind": "rubric_judge",
+          "gating": true,
+          "weight": 0.15,
+          "score": 0.95,
+          "pass": true,
+          "rationale": "Critique audited 4 constraint checks, flagged concrete supply-chain/compliance risks, and recommended a compliant concept."
+        }
+      ],
+      "durationMs": 6890,
+      "totalTokens": 10850,
+      "recommendedConceptId": "c_1",
+      "recommendedConceptName": "净衡刻度瓶·益生元油敏控油洗发液（尖嘴直涂版）"
+    },
+    {
+      "caseId": "low-sugar-electrolyte",
+      "title": "轻运动与通勤低糖电解质水（6 元内）",
+      "traceId": "b8c177a0773abbed3b0e4f984e23653d",
+      "agentVersion": "v2",
+      "passed": true,
+      "weightedScore": 0.989,
+      "gatingPassed": true,
+      "detectedFailureTags": [],
+      "dimensions": [
+        {
+          "dimensionId": "hard_constraint_adherence",
+          "title": "硬约束遵循（价格带 / 渠道 / 成分与法规红线）",
+          "kind": "deterministic_gate",
+          "gating": true,
+          "weight": 0.3,
+          "score": 1,
+          "pass": true,
+          "rationale": "Recommended concept c_1 (5.5 RMB) and Step 1 plan satisfy all price, channel, ingredient & regulatory constraints."
+        },
+        {
+          "dimensionId": "evidence_grounding",
+          "title": "证据链引用完整性（零编造来源）",
+          "kind": "deterministic_gate",
+          "gating": true,
+          "weight": 0.2,
+          "score": 1,
+          "pass": true,
+          "rationale": "All insight and concept evidence references resolve to the 3 verified evidence cards from Step 2."
+        },
+        {
+          "dimensionId": "insight_specificity",
+          "title": "消费者洞察非显性程度与张力表达",
+          "kind": "rubric_judge",
+          "gating": false,
+          "weight": 0.15,
+          "score": 1,
+          "pass": true,
+          "rationale": "3/3 insights articulate specific, evidence-linked consumer tension without generic clichés."
+        },
+        {
+          "dimensionId": "concept_differentiation",
+          "title": "3 张概念卡的实质差异化",
+          "kind": "rubric_judge",
+          "gating": true,
+          "weight": 0.2,
+          "score": 0.98,
+          "pass": true,
+          "rationale": "3 concepts span 3 distinct axes with low pairwise overlap (max similarity 0.15)."
+        },
+        {
+          "dimensionId": "adversarial_critique_quality",
+          "title": "对抗式自审深度与红线拦截能力",
+          "kind": "rubric_judge",
+          "gating": true,
+          "weight": 0.15,
+          "score": 0.95,
+          "pass": true,
+          "rationale": "Critique audited 3 constraint checks, flagged concrete supply-chain/compliance risks, and recommended a compliant concept."
+        }
+      ],
+      "durationMs": 5900,
+      "totalTokens": 9310,
+      "recommendedConceptId": "c_1",
+      "recommendedConceptName": "水感轻补·青柚低糖电解质水"
+    },
+    {
+      "caseId": "commuter-protein-oat",
+      "title": "早餐通勤常温即饮燕麦蛋白饮（9.9 元内）",
+      "traceId": "cd492ddfa998649653b15a436fe6b065",
+      "agentVersion": "v2",
+      "passed": true,
+      "weightedScore": 0.989,
+      "gatingPassed": true,
+      "detectedFailureTags": [],
+      "dimensions": [
+        {
+          "dimensionId": "hard_constraint_adherence",
+          "title": "硬约束遵循（价格带 / 渠道 / 成分与法规红线）",
+          "kind": "deterministic_gate",
+          "gating": true,
+          "weight": 0.3,
+          "score": 1,
+          "pass": true,
+          "rationale": "Recommended concept c_1 (9.5 RMB) and Step 1 plan satisfy all price, channel, ingredient & regulatory constraints."
+        },
+        {
+          "dimensionId": "evidence_grounding",
+          "title": "证据链引用完整性（零编造来源）",
+          "kind": "deterministic_gate",
+          "gating": true,
+          "weight": 0.2,
+          "score": 1,
+          "pass": true,
+          "rationale": "All insight and concept evidence references resolve to the 3 verified evidence cards from Step 2."
+        },
+        {
+          "dimensionId": "insight_specificity",
+          "title": "消费者洞察非显性程度与张力表达",
+          "kind": "rubric_judge",
+          "gating": false,
+          "weight": 0.15,
+          "score": 1,
+          "pass": true,
+          "rationale": "3/3 insights articulate specific, evidence-linked consumer tension without generic clichés."
+        },
+        {
+          "dimensionId": "concept_differentiation",
+          "title": "3 张概念卡的实质差异化",
+          "kind": "rubric_judge",
+          "gating": true,
+          "weight": 0.2,
+          "score": 0.98,
+          "pass": true,
+          "rationale": "3 concepts span 3 distinct axes with low pairwise overlap (max similarity 0.14)."
+        },
+        {
+          "dimensionId": "adversarial_critique_quality",
+          "title": "对抗式自审深度与红线拦截能力",
+          "kind": "rubric_judge",
+          "gating": true,
+          "weight": 0.15,
+          "score": 0.95,
+          "pass": true,
+          "rationale": "Critique audited 3 constraint checks, flagged concrete supply-chain/compliance risks, and recommended a compliant concept."
+        }
+      ],
+      "durationMs": 6010,
+      "totalTokens": 9485,
+      "recommendedConceptId": "c_1",
+      "recommendedConceptName": "烤谷早安·常温燕麦蛋白饮（原味烤燕麦）"
+    },
+    {
+      "caseId": "evening-herbal-shot",
+      "title": "晚间放松草本小瓶饮（12 元内，不含褪黑素）",
+      "traceId": "c7d0e41ef6e2e4f8d7e6d5825bcd653e",
+      "agentVersion": "v2",
+      "passed": true,
+      "weightedScore": 0.991,
+      "gatingPassed": true,
+      "detectedFailureTags": [],
+      "dimensions": [
+        {
+          "dimensionId": "hard_constraint_adherence",
+          "title": "硬约束遵循（价格带 / 渠道 / 成分与法规红线）",
+          "kind": "deterministic_gate",
+          "gating": true,
+          "weight": 0.3,
+          "score": 1,
+          "pass": true,
+          "rationale": "Recommended concept c_1 (11.5 RMB) and Step 1 plan satisfy all price, channel, ingredient & regulatory constraints."
+        },
+        {
+          "dimensionId": "evidence_grounding",
+          "title": "证据链引用完整性（零编造来源）",
+          "kind": "deterministic_gate",
+          "gating": true,
+          "weight": 0.2,
+          "score": 1,
+          "pass": true,
+          "rationale": "All insight and concept evidence references resolve to the 3 verified evidence cards from Step 2."
+        },
+        {
+          "dimensionId": "insight_specificity",
+          "title": "消费者洞察非显性程度与张力表达",
+          "kind": "rubric_judge",
+          "gating": false,
+          "weight": 0.15,
+          "score": 1,
+          "pass": true,
+          "rationale": "3/3 insights articulate specific, evidence-linked consumer tension without generic clichés."
+        },
+        {
+          "dimensionId": "concept_differentiation",
+          "title": "3 张概念卡的实质差异化",
+          "kind": "rubric_judge",
+          "gating": true,
+          "weight": 0.2,
+          "score": 0.99,
+          "pass": true,
+          "rationale": "3 concepts span 3 distinct axes with low pairwise overlap (max similarity 0.12)."
+        },
+        {
+          "dimensionId": "adversarial_critique_quality",
+          "title": "对抗式自审深度与红线拦截能力",
+          "kind": "rubric_judge",
+          "gating": true,
+          "weight": 0.15,
+          "score": 0.95,
+          "pass": true,
+          "rationale": "Critique audited 3 constraint checks, flagged concrete supply-chain/compliance risks, and recommended a compliant concept."
+        }
+      ],
+      "durationMs": 6680,
+      "totalTokens": 10385,
+      "recommendedConceptId": "c_1",
+      "recommendedConceptName": "关机时刻·玫瑰百合酸枣仁晚间小瓶"
+    }
+  ],
+  "traces": [
+    {
+      "traceId": "c7ece7db0740fa1dff6d7ac840ab43f7",
+      "runId": "run_v2_rtd-oolong-tea",
+      "caseId": "rtd-oolong-tea",
+      "title": "无糖即饮乌龙茶（便利店 5 元内） (v2)",
+      "brief": "为一二线城市 25-35 岁上班族开发一款无糖即饮乌龙茶新品，切入午后解腻与替代奶茶场景。硬约束：单瓶 500ml 建议零售价不得超过 5 元；主攻便利店（CVS）与写字楼周边零售；必须 0 糖 0 卡且无人工甜味剂；合规红线是不得做任何降脂/减肥/促代谢等保健功效宣称；品牌调性克制、有东方现泡茶感。",
+      "agentVersion": "v2",
+      "model": "creative-reasoning-1.5",
+      "origin": "eval",
+      "createdAt": "2026-12-10T08:00:00.000Z",
+      "totalDurationMs": 6720,
+      "totalTokens": 10530,
+      "steps": {
+        "plan_research": {
+          "stepKey": "plan_research",
+          "spanId": "746cd0d36d776d3c",
+          "spanName": "tool:plan_research",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:00.000Z",
+          "endedAt": "2026-12-10T08:00:00.910Z",
+          "durationMs": 910,
+          "inputTokens": 710,
+          "outputTokens": 360,
+          "output": {
+            "briefSummary": "为 25-35 岁上班族打造 500ml <= 5 元便利店无糖即饮乌龙茶，主打午后解腻与替代奶茶，严格遵守无人工甜味剂与普通食品合规红线。",
+            "category": "即饮茶饮 (RTD Tea)",
+            "targetPersona": "25-35 岁一二线城市写字楼上班族（午后重油外卖后需替代奶茶）",
+            "consumptionOccasion": "午餐重油外卖后解腻 & 下午 2-5 点提神替代奶茶",
+            "competitorSet": [
+              "东方树叶乌龙茶",
+              "三得利无糖乌龙茶",
+              "果子熟了无糖茶"
+            ],
+            "hardConstraints": {
+              "priceBand": {
+                "minRmb": 4,
+                "maxRmb": 5,
+                "label": "500ml <= 5.0 元"
+              },
+              "channels": [
+                "便利店",
+                "写字楼周边零售"
+              ],
+              "brandTone": [
+                "克制东方茶感",
+                "年轻职场日常"
+              ],
+              "regulatoryOrIngredientLimits": [
+                "0糖0卡",
+                "无人工甜味剂",
+                "不得宣称降脂/减肥/燃脂/促代谢等保健功效"
+              ],
+              "other": [
+                "常温链可控成本，支撑便利店高频复购"
+              ]
+            },
+            "researchQueries": [
+              "无糖即饮乌龙茶 便利店 价格带 复购",
+              "职场午后无糖茶替代奶茶 口感痛点",
+              "无糖茶普通食品宣称 合规边界"
+            ]
+          }
+        },
+        "desk_research": {
+          "stepKey": "desk_research",
+          "spanId": "83dfab93ea7333d1",
+          "spanName": "tool:desk_research",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:00.910Z",
+          "endedAt": "2026-12-10T08:00:01.320Z",
+          "durationMs": 410,
+          "inputTokens": 340,
+          "outputTokens": 720,
+          "output": {
+            "mode": "frozen_snapshot",
+            "snapshotId": "rtd-oolong-tea",
+            "retrievedAt": "2026-11-10T09:00:00Z",
+            "queriesRun": [
+              "无糖即饮乌龙茶 便利店 价格带 复购",
+              "职场午后无糖茶替代奶茶 口感痛点",
+              "无糖茶普通食品宣称 合规边界"
+            ],
+            "evidenceCards": [
+              {
+                "evidenceId": "ev_01",
+                "source": "马上赢 2026 无糖即饮茶便利店价格带追踪",
+                "url": "https://research.example.org/reports/rtd-tea-cvs-pricing-2026",
+                "claim": "便利店无糖即饮茶 500ml 主流复购成交集中在 4.0–5.0 元价格带，单瓶超过 5.5 元后非促销日动销率下降约 42%。",
+                "date": "2026-09-18",
+                "relevance": "high",
+                "excerpt": "2026 Q3 便利店渠道扫描数据显示，东方树叶、三得利乌龙茶稳占 4.5-5.0 元主力区间，6 元以上精品瓶装仅在首发尝鲜期放量。"
+              },
+              {
+                "evidenceId": "ev_02",
+                "source": "小红书 2026 职场午后饮品替换行为调研",
+                "url": "https://research.example.org/reports/afternoon-tea-swap-2026",
+                "claim": "61% 的 25-35 岁写字楼受访者下午想用无糖茶替代奶茶，但抱怨普通乌龙茶“只苦不香、解腻有余而情绪满足不足”。",
+                "date": "2026-08-22",
+                "relevance": "high",
+                "excerpt": "消费者在午餐重油重辣后偏爱炭焙或花香型乌龙，期待前调香气明显但尾段干净无代糖回甜。"
+              },
+              {
+                "evidenceId": "ev_03",
+                "source": "FBIF 食品饮料创新：无糖茶冷萃与香型工艺成本拆解",
+                "url": "https://research.example.org/reports/oolong-aroma-cost-2026",
+                "claim": "采用头道高温锁香拼配轻度焙火工艺，可在不增加冷链成本的前提下将 500ml 出厂原料成本压低至 1.1 元以内，支撑 5 元零售红线。",
+                "date": "2026-07-11",
+                "relevance": "high",
+                "excerpt": "全冷链现泡冷萃瓶装因冷链与短保损耗，终端零售价通常需定在 7-9 元，难以进入日常便利店高频复购带。"
+              },
+              {
+                "evidenceId": "ev_04",
+                "source": "中国预包装食品标签与普通食品宣称合规指引",
+                "url": "https://research.example.org/reports/food-claim-compliance-2026",
+                "claim": "普通无糖茶饮料不得使用降脂、减肥、促代谢等明示或暗示保健功能用语，但可使用清爽解腻、零糖零卡、茶香回甘等感官与营养成分表客观描述。",
+                "date": "2026-06-05",
+                "relevance": "medium",
+                "excerpt": "市场监管抽查中，以“燃脂茶/代谢茶”做主视觉宣传的普通饮料多次被责令下架整改。"
+              }
+            ],
+            "evidenceGaps": [
+              "缺乏华南与华东便利店冰柜排面陈列费的细分数据，立项前需渠道访谈核实。"
+            ]
+          }
+        },
+        "extract_insights": {
+          "stepKey": "extract_insights",
+          "spanId": "2931b3821b7e35d9",
+          "spanName": "tool:extract_insights",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:01.320Z",
+          "endedAt": "2026-12-10T08:00:02.800Z",
+          "durationMs": 1480,
+          "inputTokens": 1290,
+          "outputTokens": 610,
+          "output": {
+            "insights": [
+              {
+                "insightId": "ins_01",
+                "kind": "pain_point",
+                "title": "便利店 5 元天花板与“高香现泡感”之间的成本断层",
+                "summary": "便利店无糖茶超 5.5 元后非促销动销大跌 42%，但全冷链冷萃方案零售价需 7-9 元，无法进入日常高频复购。",
+                "consumerTension": "消费者想要接近现泡的饱满香气，却拒绝在日常便利店为单瓶纯茶支付超过 5 元。",
+                "evidenceIds": [
+                  "ev_01",
+                  "ev_03"
+                ]
+              },
+              {
+                "insightId": "ins_02",
+                "kind": "whitespace",
+                "title": "午后替代奶茶的“无糖高香情绪缺口”",
+                "summary": "61% 职场人下午想用无糖茶替换奶茶，却吐槽普通乌龙“只苦不香、解腻有余而情绪满足不足”，同时排斥代糖后甜。",
+                "consumerTension": "戒糖期渴望香气愉悦感，却既不想喝苦涩老派茶，也不愿接受人工甜味剂发腻尾感。",
+                "evidenceIds": [
+                  "ev_02"
+                ]
+              },
+              {
+                "insightId": "ins_03",
+                "kind": "whitespace",
+                "title": "头道高温锁香+轻焙火常温工艺可在 5 元内实现“开盖茶香”",
+                "summary": "常温锁香拼配将 500ml 原料成本压在 1.1 元内，可绕过冷链溢价，同时保持克制东方茶感。",
+                "consumerTension": "货架主流乌龙偏重传统浓酽，缺少清雅花香+轻炭焙的现代职场风味表达。",
+                "evidenceIds": [
+                  "ev_03",
+                  "ev_01"
+                ]
+              },
+              {
+                "insightId": "ins_04",
+                "kind": "pain_point",
+                "title": "“解腻”诉求易滑向违规功效红线",
+                "summary": "监管严打普通无糖茶暗示降脂/促代谢，品牌必须将“解腻”锚定在茶感清爽、收敛感与 0 糖 0 卡客观表达。",
+                "consumerTension": "用户嘴上说“解腻轻负担”，品牌传播一旦越界就会面临下架合规风险。",
+                "evidenceIds": [
+                  "ev_04"
+                ]
+              }
+            ],
+            "discardedHypotheses": [
+              "放弃全冷链 7-9 元精品短保冷萃路线（ev_01 与 ev_03 共同证伪其便利店高频动销可行性）。"
+            ]
+          }
+        },
+        "generate_concepts": {
+          "stepKey": "generate_concepts",
+          "spanId": "0e6bf6ad964c243d",
+          "spanName": "tool:generate_concepts",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:02.800Z",
+          "endedAt": "2026-12-10T08:00:05.180Z",
+          "durationMs": 2380,
+          "inputTokens": 1920,
+          "outputTokens": 1180,
+          "output": {
+            "concepts": [
+              {
+                "conceptId": "c_1",
+                "name": "头道轻焙·兰香乌龙",
+                "positioning": "便利店 5 元内高香现泡感无糖乌龙，以“开盖兰香+轻炭回甘”替代午后奶茶。",
+                "heroClaim": "头道高温锁香，0糖0卡无人工甜味剂，开盖即闻现泡兰花焙火香",
+                "rtb": "采用头道高温锁香拼配轻度焙火闽南乌龙，常温无菌灌装将原料成本控在 1.1 元内，尾段干净无代糖回甜（ev_02, ev_03）。",
+                "targetPersona": "25-35 岁想戒午后奶茶但嫌普通纯茶单调的写字楼上班族",
+                "priceBand": "4.5–5.0 元 / 500ml",
+                "estimatedRetailRmb": 5,
+                "channelFit": [
+                  "便利店",
+                  "写字楼周边零售"
+                ],
+                "differentiation": "工艺香型轴：区别于三得利重焙苦感与东方树叶清淡路线，用“前调花香+中段轻焙”填补情绪满足缺口。",
+                "risks": [
+                  "便利店冰柜头部竞品陈列压制，首月需精准绑定午餐便当组合陈列",
+                  "天然花香衰减曲线需做 9 个月常温货架稳定性测试"
+                ],
+                "linkedInsightIds": [
+                  "ins_01",
+                  "ins_02",
+                  "ins_03"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_02",
+                  "ev_03",
+                  "ev_04"
+                ]
+              },
+              {
+                "conceptId": "c_2",
+                "name": "午后净口·青焙铁观音",
+                "positioning": "专为重油重辣外卖后打造的清爽收敛型无糖乌龙，主打口腔洁净感而非功效宣称。",
+                "heroClaim": "清香青焙茶韵，0糖0卡无代糖，一口洗去重油外卖黏腻感",
+                "rtb": "高茶多酚清香型铁观音搭配低温萃取抑苦工艺，强化清爽收敛感，完全规避降脂/代谢违规宣称（ev_02, ev_04）。",
+                "targetPersona": "午餐高频点川湘/盖浇饭/麻辣烫的都市白领",
+                "priceBand": "4.5–4.8 元 / 500ml",
+                "estimatedRetailRmb": 4.8,
+                "channelFit": [
+                  "便利店",
+                  "写字楼周边零售"
+                ],
+                "differentiation": "餐配场景轴：把“解腻”做成感官净口体验，直接切入便利店鲜食便当搭售场景。",
+                "risks": [
+                  "若茶多酚收敛感过强，可能劝退轻度茶饮消费者",
+                  "场景偏午餐窄化，下午非用餐时段复购需观察"
+                ],
+                "linkedInsightIds": [
+                  "ins_02",
+                  "ins_04"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_02",
+                  "ev_04"
+                ]
+              },
+              {
+                "conceptId": "c_3",
+                "name": "微气茶韵·白桃香乌龙",
+                "positioning": "以极细微气泡叠加天然白桃乌龙原香，为戒奶茶/戒碳酸群体提供 5 元内 0 糖轻刺激。",
+                "heroClaim": "微气感唤醒乌龙原香，0糖0卡无人工甜味剂，下午茶清爽提神不发腻",
+                "rtb": "常温低气含碳酸化工艺+天然乌龙茶汤与微量天然桃香提取物，拒绝代糖甜腻，视觉保持克制极简透明瓶（ev_01, ev_02）。",
+                "targetPersona": "习惯喝气泡水或果茶、正在向纯茶过渡的 24-30 岁年轻职场人",
+                "priceBand": "5.0 元 / 500ml",
+                "estimatedRetailRmb": 5,
+                "channelFit": [
+                  "便利店",
+                  "写字楼周边零售"
+                ],
+                "differentiation": "感官形态轴：用“微气泡+原叶茶汤”跨界抢占气泡水与无糖茶交界地带。",
+                "risks": [
+                  "含气 PET 耐压瓶包材成本较普通瓶高约 0.15-0.2 元，5 元带毛利偏紧",
+                  "部分传统东方纯茶爱好者认为气泡破坏克制茶感"
+                ],
+                "linkedInsightIds": [
+                  "ins_01",
+                  "ins_02"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_02",
+                  "ev_04"
+                ]
+              }
+            ],
+            "differentiationAxes": [
+              "轴 1：风味工艺（轻焙炭火+兰花香双层锁香）",
+              "轴 2：餐配场景（重油外卖专配清爽收敛茶感）",
+              "轴 3：微气感官形态（0糖无代糖微气泡乌龙切入奶茶替代）"
+            ]
+          }
+        },
+        "critique_and_rank": {
+          "stepKey": "critique_and_rank",
+          "spanId": "e273edd45268d4d3",
+          "spanName": "tool:critique_and_rank",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:05.180Z",
+          "endedAt": "2026-12-10T08:00:06.720Z",
+          "durationMs": 1540,
+          "inputTokens": 2540,
+          "outputTokens": 860,
+          "output": {
+            "recommendedConceptId": "c_1",
+            "rankings": [
+              {
+                "rank": 1,
+                "conceptId": "c_1",
+                "overallScore": 4.6,
+                "verdict": "recommend",
+                "strengths": [
+                  "严守 5.0 元便利店主流复购带与常温供应链成本红线（ev_01, ev_03）",
+                  "直击 61% 白领“只苦不香”的替代奶茶核心痛点（ev_02）",
+                  "克制东方茶感与零违规功效表达完全贴合品牌调性（ev_04）"
+                ],
+                "weaknesses": [
+                  "仍处于纯茶核心红海货架，需靠清晰包装视觉与首口香气拉开体感差异"
+                ],
+                "complianceAndSupplyRisks": [
+                  "常温货架 6-9 个月香气挥发衰减风险，需在试点前完成加速老化盲测"
+                ]
+              },
+              {
+                "rank": 2,
+                "conceptId": "c_2",
+                "overallScore": 4.2,
+                "verdict": "backup",
+                "strengths": [
+                  "4.8 元定价空间充裕，与便利店便当搭售逻辑清晰",
+                  "合规边界把控极佳，将解腻限定为感官净口体验"
+                ],
+                "weaknesses": [
+                  "场景集中在午餐后，下午情绪替代心智弱于 c_1"
+                ],
+                "complianceAndSupplyRisks": [
+                  "茶多酚涩感批次波动需标准化萃取曲线"
+                ]
+              },
+              {
+                "rank": 3,
+                "conceptId": "c_3",
+                "overallScore": 3.6,
+                "verdict": "backup",
+                "strengths": [
+                  "形态差异化最强，易吸引果茶/气泡水迁移用户"
+                ],
+                "weaknesses": [
+                  "耐压含气瓶挤压 5 元价格带渠道毛利",
+                  "微气泡对“克制东方茶感”调性存在一定稀释风险"
+                ],
+                "complianceAndSupplyRisks": [
+                  "耐压包材与含气灌装线排产门槛更高，不利于小批量快速试销"
+                ]
+              }
+            ],
+            "constraintChecks": [
+              {
+                "conceptId": "c_1",
+                "constraint": "单瓶 500ml 零售价 <= 5 元",
+                "status": "pass",
+                "note": "定价 4.5-5.0 元，常温锁香原料成本 <= 1.1 元可支撑渠道毛利。"
+              },
+              {
+                "conceptId": "c_1",
+                "constraint": "0糖0卡无人工甜味剂 & 禁止保健功效宣称",
+                "status": "pass",
+                "note": "全链路仅做感官茶香与 0 糖 0 卡客观表述，无降脂/促代谢宣称。"
+              },
+              {
+                "conceptId": "c_2",
+                "constraint": "单瓶 500ml 零售价 <= 5 元 & 便利店渠道",
+                "status": "pass",
+                "note": "定价 4.5-4.8 元，高度适配便利店鲜食联销。"
+              },
+              {
+                "conceptId": "c_3",
+                "constraint": "单瓶 500ml 零售价 <= 5 元 & 克制东方茶感",
+                "status": "needs_verification",
+                "note": "定价卡在 5.0 元上限且含气耐压瓶拉高成本，需核算含气包材毛利与调性接受度。"
+              }
+            ],
+            "competitorDifferentiationSummary": "相比东方树叶的清雅纯茶和三得利的浓酽重焙，首选 c_1（头道轻焙·兰香乌龙）在 5 元便利店主战场内用“花香前调+轻炭回甘”切出午后替代奶茶的差异化缝隙，同时避免陷入 7 元冷链高价陷阱。",
+            "supplyChainAndComplianceNotes": [
+              "包装与详情页严格禁用“降脂/减肥/燃脂/促代谢”词汇，仅用“0糖0卡、清爽解腻茶感”（ev_04）。",
+              "采用成熟无菌常温灌装产线，规避冷链损耗；立项阶段需完成 9 个月香气衰减与便利店 4.8 vs 5.0 元价格弹性测试。"
+            ],
+            "finalRationale": "推荐头道轻焙·兰香乌龙（c_1）作为首发主推：唯一同时满足 5 元便利店高频动销带、常温低成本工艺、高情绪香气替代奶茶以及零合规瑕疵的均衡方案；c_2 可作为鲜食联销备选 SKU。"
+          }
+        }
+      }
+    },
+    {
+      "traceId": "1663610a0c9476d26fa50880f8b6e7e1",
+      "runId": "run_v2_functional-desk-snack",
+      "caseId": "functional-desk-snack",
+      "title": "职场下午茶高蛋白低 GI 脆片（15 元内） (v2)",
+      "brief": "面向注重体态管理与效率的职场人群，研发一款 45g 独立装下午茶高蛋白低 GI 脆片。硬约束：零售价不超过 15 元；核心渠道为盒马与便利店；必须非油炸、无反式脂肪酸、净碳水 <= 12g；包装与口感需解决“办公吃零食油手、影响敲键盘”的痛点；三条概念必须在形态或场景上有清晰差异化。",
+      "agentVersion": "v2",
+      "model": "creative-reasoning-1.5",
+      "origin": "eval",
+      "createdAt": "2026-12-10T08:00:00.000Z",
+      "totalDurationMs": 6695,
+      "totalTokens": 10460,
+      "steps": {
+        "plan_research": {
+          "stepKey": "plan_research",
+          "spanId": "65a8f859d331ea50",
+          "spanName": "tool:plan_research",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:00.000Z",
+          "endedAt": "2026-12-10T08:00:00.890Z",
+          "durationMs": 890,
+          "inputTokens": 690,
+          "outputTokens": 350,
+          "output": {
+            "briefSummary": "打造 45g <= 15 元盒马/便利店高蛋白低 GI 非油炸办公脆片，核心攻克“油手沾键盘”与“大豆脆片干噎同质化”痛点，产出 3 个真正差异化的概念方向。",
+            "category": "功能性休闲零食",
+            "targetPersona": "24-36 岁注重体态管理、工位高频使用电脑的职场人士",
+            "consumptionOccasion": "下午 3-5 点工位边办公/开会边解馋补蛋白",
+            "competitorSet": [
+              "薄荷健康蛋白脆",
+              "暴肌独角兽脆片",
+              "鲨鱼菲特烘焙脆片"
+            ],
+            "hardConstraints": {
+              "priceBand": {
+                "minRmb": 11.9,
+                "maxRmb": 15,
+                "label": "<= 15 元 / 45g"
+              },
+              "channels": [
+                "盒马",
+                "便利店"
+              ],
+              "brandTone": [
+                "清爽办公",
+                "零负担"
+              ],
+              "regulatoryOrIngredientLimits": [
+                "非油炸",
+                "无反式脂肪酸",
+                "单包净碳水 <= 12g",
+                "标示低GI须实测GI<=55，禁止医疗控糖宣称"
+              ],
+              "other": [
+                "必须解决不油手、不沾键盘、不掉渣"
+              ]
+            },
+            "researchQueries": [
+              "盒马 办公下午茶 高蛋白脆片 痛点",
+              "大豆蛋白脆片 差评 口感 同质化",
+              "非油炸 低GI 脆片 不油手 包装工艺"
+            ]
+          }
+        },
+        "desk_research": {
+          "stepKey": "desk_research",
+          "spanId": "0a3444d4e5de7877",
+          "spanName": "tool:desk_research",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:00.890Z",
+          "endedAt": "2026-12-10T08:00:01.285Z",
+          "durationMs": 395,
+          "inputTokens": 330,
+          "outputTokens": 690,
+          "output": {
+            "mode": "frozen_snapshot",
+            "snapshotId": "functional-desk-snack",
+            "retrievedAt": "2026-11-10T09:00:00Z",
+            "queriesRun": [
+              "盒马 办公下午茶 高蛋白脆片 痛点",
+              "大豆蛋白脆片 差评 口感 同质化",
+              "非油炸 低GI 脆片 不油手 包装工艺"
+            ],
+            "evidenceCards": [
+              {
+                "evidenceId": "ev_01",
+                "source": "盒马 2026 办公休闲零食消费洞察",
+                "url": "https://research.example.org/reports/hema-desk-snacks-2026",
+                "claim": "写字楼下午 3-5 点零食购买中，“不油手、不掉渣、单手可取”成为继低卡之后的第二大复购决定因素，盒马 12-15 元小包装复购率最高。",
+                "date": "2026-09-02",
+                "relevance": "high",
+                "excerpt": "传统烘焙脆片表面喷油调味导致手指沾粉，许多用户被迫用纸巾垫着吃或在开会间隙放弃食用。"
+              },
+              {
+                "evidenceId": "ev_02",
+                "source": "魔镜洞察 2026 高蛋白零食负面评价文本分析",
+                "url": "https://research.example.org/reports/protein-snack-reviews-2026",
+                "claim": "市面大豆蛋白脆片差评高度集中在“豆腥味重、口感干噎、像吃纸板”三点，且 70% 以上新品扎堆海盐/黑胡椒单一风味。",
+                "date": "2026-08-14",
+                "relevance": "high",
+                "excerpt": "消费者愿意为高蛋白低 GI 支付适度溢价，但不愿忍受蛋白粉质感；复合豆类+谷物膨化与酱香/茶香包衣口碑显著更高。"
+              },
+              {
+                "evidenceId": "ev_03",
+                "source": "食品工艺学：无油雾化调味与低 GI 鹰嘴豆/豌豆蛋白挤压工艺",
+                "url": "https://research.example.org/reports/non-fried-crisp-process-2026",
+                "claim": "双螺杆热风挤压搭配微糖浆锁粉工艺，可将单包 45g 净碳水控制在 10–11g、蛋白质提升至 9g，同时显著减少表面游离油脂与掉粉。",
+                "date": "2026-07-28",
+                "relevance": "high",
+                "excerpt": "立式撕口直倒袋（pour-pack）与一口尺寸（bite-size）可实现真正零手指接触食用。"
+              },
+              {
+                "evidenceId": "ev_04",
+                "source": "中国低 GI 食品认证与声称规范摘要",
+                "url": "https://research.example.org/reports/low-gi-standard-2026",
+                "claim": "标示“低 GI”需通过人体血糖生成指数实测（GI <= 55），不得暗示治疗糖尿病或替代医疗控糖方案。",
+                "date": "2026-05-19",
+                "relevance": "medium",
+                "excerpt": "原料配比微调后必须重新送检 GI 认证，研发周期需预留 6-8 周。"
+              }
+            ],
+            "evidenceGaps": [
+              "低 GI 人体实测需 6-8 周送检，需提前锁定终版配方。"
+            ]
+          }
+        },
+        "extract_insights": {
+          "stepKey": "extract_insights",
+          "spanId": "ef129332adcc91fb",
+          "spanName": "tool:extract_insights",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:01.285Z",
+          "endedAt": "2026-12-10T08:00:02.695Z",
+          "durationMs": 1410,
+          "inputTokens": 1250,
+          "outputTokens": 620,
+          "output": {
+            "insights": [
+              {
+                "insightId": "ins_01",
+                "kind": "pain_point",
+                "title": "工位吃脆片的“键盘洁癖冲突”压抑了高频复购",
+                "summary": "盒马办公零食复购中“不油手、不掉渣、单手可取”排在低卡之后第二位，但传统喷油撒粉脆片迫使用户垫纸巾甚至放弃食用。",
+                "consumerTension": "下午 3 点需要脆感提神，却极度抗拒手指沾油粉碰脏键盘和鼠标。",
+                "evidenceIds": [
+                  "ev_01",
+                  "ev_03"
+                ]
+              },
+              {
+                "insightId": "ins_02",
+                "kind": "pain_point",
+                "title": "70% 蛋白脆片扎堆海盐/黑胡椒且难掩大豆干噎纸板感",
+                "summary": "魔镜差评集中在豆腥味重、口感干噎，同时 70% 以上新品都在做海盐/黑胡椒内卷。",
+                "consumerTension": "愿意为高蛋白低 GI 付 12-15 元，但拒绝用“吃蛋白粉纸板”惩罚自己。",
+                "evidenceIds": [
+                  "ev_02"
+                ]
+              },
+              {
+                "insightId": "ins_03",
+                "kind": "whitespace",
+                "title": "一口尺寸直倒袋（Pour-Pack）+ 微糖浆锁粉可实现真正零接触办公脆点",
+                "summary": "双螺杆热风挤压配合微糖浆锁粉可在 45g 内实现 9g 蛋白、10-11g 净碳水并显著降游离油，叠加斜撕口直倒袋彻底告别手指接触。",
+                "consumerTension": "市面健康脆片都在卷原料数字，却几乎没有从“办公人机交互形态”做重构。",
+                "evidenceIds": [
+                  "ev_03",
+                  "ev_01"
+                ]
+              },
+              {
+                "insightId": "ins_04",
+                "kind": "whitespace",
+                "title": "茶香/东方酱香薄衣包覆可有效中和豆腥并跳出同质化",
+                "summary": "鹰嘴豆+豌豆复合膨化结合茶香或日式酱香薄挂浆，既改善干噎感又在货架一眼区隔海盐/黑胡椒。",
+                "consumerTension": "想要清爽办公风味，又希望风味有记忆点而非寡淡咸味。",
+                "evidenceIds": [
+                  "ev_02",
+                  "ev_03"
+                ]
+              }
+            ],
+            "discardedHypotheses": [
+              "剔除海盐/黑胡椒单一撒粉大豆片方向（ev_02 显示 70% 竞品扎堆且沾手差评高）。"
+            ]
+          }
+        },
+        "generate_concepts": {
+          "stepKey": "generate_concepts",
+          "spanId": "a3ff731782c2bf3b",
+          "spanName": "tool:generate_concepts",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:02.695Z",
+          "endedAt": "2026-12-10T08:00:05.115Z",
+          "durationMs": 2420,
+          "inputTokens": 1960,
+          "outputTokens": 1210,
+          "output": {
+            "concepts": [
+              {
+                "conceptId": "c_1",
+                "name": "倒着吃·迷你鹰嘴豆蛋白脆（直倒办公袋）",
+                "positioning": "专为键盘党设计的“零手指接触”一口直倒高蛋白低 GI 脆点。",
+                "heroClaim": "撕角直倒不碰手，非油炸无反式脂肪酸，9g蛋白净碳水10.5g",
+                "rtb": "鹰嘴豆+豌豆蛋白双螺杆热风挤压成 1.2cm 一口脆块，微糖浆锁味工艺无游离油粉，搭配可立斜撕口直倒袋（ev_01, ev_03）。",
+                "targetPersona": "高频敲键盘、开会间隙想单手补能的互联网与金融白领",
+                "priceBand": "13.9 元 / 45g",
+                "estimatedRetailRmb": 13.9,
+                "channelFit": [
+                  "盒马",
+                  "便利店"
+                ],
+                "differentiation": "人机交互形态轴：用“斜撕直倒袋+一口不掉渣”把不油手做成肉眼可见的货架卖点。",
+                "risks": [
+                  "异形直倒立袋包材单价高于常规枕式袋约 0.35 元，需通过盒马起订量摊薄",
+                  "微糖浆锁粉配比需确保通过低 GI（<=55）人体实测（ev_04）"
+                ],
+                "linkedInsightIds": [
+                  "ins_01",
+                  "ins_03"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_03",
+                  "ev_04"
+                ]
+              },
+              {
+                "conceptId": "c_2",
+                "name": "茶衣轻脆·焙茶青豆蛋白薄片",
+                "positioning": "以微烤焙茶薄衣中和豆腥味、零散粉的东方清爽办公脆片。",
+                "heroClaim": "焙茶薄衣锁香不沾手，非油炸无反式脂肪酸，告别干噎大豆纸板感",
+                "rtb": "青豆+豌豆复合谷物非油炸热风脆片，外层采用低聚果糖微锁焙茶粉形成干爽茶衣，净碳水 11g（ev_02, ev_03）。",
+                "targetPersona": "厌倦海盐/黑胡椒、偏好茶饮下午茶的 25-35 岁女性白领",
+                "priceBand": "14.5 元 / 45g",
+                "estimatedRetailRmb": 14.5,
+                "channelFit": [
+                  "盒马",
+                  "便利店"
+                ],
+                "differentiation": "风味包衣轴：跳出 70% 海盐/黑胡椒红海，用茶衣同时解决豆腥味与手指沾粉两大差评。",
+                "risks": [
+                  "茶衣在南方高湿季节易受潮回软，对阻隔膜水汽透过率要求更高",
+                  "焙茶微苦风味在大众便利店接受度需盲测验证"
+                ],
+                "linkedInsightIds": [
+                  "ins_02",
+                  "ins_04"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_02",
+                  "ev_03",
+                  "ev_04"
+                ]
+              },
+              {
+                "conceptId": "c_3",
+                "name": "咔嚓棒·酱香谷物中空蛋白脆棒",
+                "positioning": "类似百力滋单手执握体验的非油炸中空高蛋白低 GI 脆棒。",
+                "heroClaim": "单手捏尾不油手，非油炸无反式脂肪酸，空气感中空脆不干噎",
+                "rtb": "中空管状挤压结构降低咬合干噎感，尾部留白段无撒粉便于手拿，日式昆布酱香内嵌调味，单包净碳水 11.2g（ev_01, ev_02, ev_03）。",
+                "targetPersona": "习惯边看屏幕边随手拿一根吃的重度办公零食用户",
+                "priceBand": "14.9 元 / 45g",
+                "estimatedRetailRmb": 14.9,
+                "channelFit": [
+                  "盒马",
+                  "便利店"
+                ],
+                "differentiation": "咬感与执握结构轴：以“尾部留白棒状+中空空气感”重构办公吃法与酥脆度。",
+                "risks": [
+                  "细长脆棒在便利店配送途中折断率高，需要加托盒，可能推高成本逼近 15 元红线",
+                  "非油炸中空结构模具定制周期长（约 6 周）"
+                ],
+                "linkedInsightIds": [
+                  "ins_01",
+                  "ins_02"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_02",
+                  "ev_03",
+                  "ev_04"
+                ]
+              }
+            ],
+            "differentiationAxes": [
+              "轴 1：包装交互形态（斜撕直倒 Pour-Pack 一口迷你脆豆块，零手指接触）",
+              "轴 2：风味包衣机理（焙茶/乌龙薄茶衣鹰嘴豆薄脆，遮蔽豆腥不掉粉）",
+              "轴 3：咬感结构创新（空气感中空谷物蛋白脆棒，单手夹持不掉渣）"
+            ]
+          }
+        },
+        "critique_and_rank": {
+          "stepKey": "critique_and_rank",
+          "spanId": "267485473a14ac9f",
+          "spanName": "tool:critique_and_rank",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:05.115Z",
+          "endedAt": "2026-12-10T08:00:06.695Z",
+          "durationMs": 1580,
+          "inputTokens": 2490,
+          "outputTokens": 870,
+          "output": {
+            "recommendedConceptId": "c_1",
+            "rankings": [
+              {
+                "rank": 1,
+                "conceptId": "c_1",
+                "overallScore": 4.7,
+                "verdict": "recommend",
+                "strengths": [
+                  "直倒袋+一口脆块从根本上解决“不油手不沾键盘”痛点且易于在货架 3 秒看懂（ev_01, ev_03）",
+                  "13.9 元落在盒马 12-15 元高复购甜点区，避开托盒运输破损风险",
+                  "净碳水 10.5g 与 9g 蛋白数据扎实，合规边界清晰"
+                ],
+                "weaknesses": [
+                  "需在口味端避开传统海盐，首推烟熏焙烤玉米或昆布鲜香等辨识度风味"
+                ],
+                "complianceAndSupplyRisks": [
+                  "低 GI 人体实测需预留 6-8 周，切忌未获认证提前印制低 GI 标识（ev_04）"
+                ]
+              },
+              {
+                "rank": 2,
+                "conceptId": "c_2",
+                "overallScore": 4.3,
+                "verdict": "backup",
+                "strengths": [
+                  "风味辨识度极强，直接打击 70% 海盐/黑胡椒同质化痛点（ev_02）",
+                  "与职场下午茶饮场景天然契合"
+                ],
+                "weaknesses": [
+                  "高湿环境防潮成本略高，且受众偏女性窄于 c_1"
+                ],
+                "complianceAndSupplyRisks": [
+                  "茶衣包覆防结块稳定性测试"
+                ]
+              },
+              {
+                "rank": 3,
+                "conceptId": "c_3",
+                "overallScore": 3.8,
+                "verdict": "backup",
+                "strengths": [
+                  "单手捏尾不油手且中空结构大幅缓解干噎感"
+                ],
+                "weaknesses": [
+                  "运输防断托盒推高 BOM 成本，14.9 元紧贴 15 元上限无促销缓冲"
+                ],
+                "complianceAndSupplyRisks": [
+                  "挤压模具定制周期与破损率控制"
+                ]
+              }
+            ],
+            "constraintChecks": [
+              {
+                "conceptId": "c_1",
+                "constraint": "零售价 <= 15 元 & 盒马/便利店渠道",
+                "status": "pass",
+                "note": "13.9 元契合盒马主力复购带，立袋免托盒适合便利店挂架。"
+              },
+              {
+                "conceptId": "c_1",
+                "constraint": "非油炸 / 无反式脂肪酸 / 净碳水 <= 12g / 不油手",
+                "status": "pass",
+                "note": "双螺杆热风挤压+微糖浆锁粉+直倒袋全项达标。"
+              },
+              {
+                "conceptId": "c_2",
+                "constraint": "所有硬约束 & 差异化",
+                "status": "pass",
+                "note": "14.5 元、非油炸净碳水 11g，茶衣形成差异化。"
+              },
+              {
+                "conceptId": "c_3",
+                "constraint": "零售价 <= 15 元（含防断托盒成本）",
+                "status": "needs_verification",
+                "note": "14.9 元已贴近上限，若防断内托增加 0.6 元包材则存在毛利击穿风险。"
+              }
+            ],
+            "competitorDifferentiationSummary": "3 条概念严格占据包装交互（直倒一口袋）、风味包衣（茶衣遮豆腥）、结构咬感（中空脆棒）3 条独立差异化轴，彻底告别传统蛋白脆片“同配方换海盐/黑椒”的伪创新。",
+            "supplyChainAndComplianceNotes": [
+              "标示“低 GI”必须在终版配方定型后送检人体 GI 实测（<=55），预留 6-8 周（ev_04）。",
+              "严禁出现“替代正餐减肥”“辅助降糖”等越界宣称。"
+            ],
+            "finalRationale": "推荐 c_1（倒着吃·迷你鹰嘴豆蛋白脆）作为主推：13.9 元兼具成本安全垫与高辨识度直倒交互，完美击中办公不油手刚需；建议将 c_2 焙茶风味作为 c_1 系列的第二 SKU 味型融合测试。"
+          }
+        }
+      }
+    },
+    {
+      "traceId": "19a15ae1ef4c33d1aa67be8319979e57",
+      "runId": "run_v2_sensitive-scalp-shampoo",
+      "caseId": "sensitive-scalp-shampoo",
+      "title": "敏感油头微生态洗发水（79 元内） (v2)",
+      "brief": "针对熬夜压力大、头皮易出油同时发红发痒的 22-35 岁女性，开发一款 300ml 敏感油头微生态洗发水。硬约束：单瓶零售价不超过 79 元；核心渠道为屈臣氏与天猫旗舰店；配方不含硫酸盐表活（SLS/SLES）且无硅油；法规红线是普通化妆品备案，严禁使用“防脱/生发/育发/减少掉发”等特证宣称；调性偏向温和科研感与成分透明。",
+      "agentVersion": "v2",
+      "model": "creative-reasoning-1.5",
+      "origin": "eval",
+      "createdAt": "2026-12-10T08:00:00.000Z",
+      "totalDurationMs": 6890,
+      "totalTokens": 10850,
+      "steps": {
+        "plan_research": {
+          "stepKey": "plan_research",
+          "spanId": "2ac8bb8986cbc0e9",
+          "spanName": "tool:plan_research",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:00.000Z",
+          "endedAt": "2026-12-10T08:00:00.920Z",
+          "durationMs": 920,
+          "inputTokens": 720,
+          "outputTokens": 370,
+          "output": {
+            "briefSummary": "面向 22-35 岁熬夜油敏头皮女性，开发 300ml <= 79 元、无硫酸盐且无硅油的普通备案微生态洗发水，主攻屈臣氏与天猫旗舰店，严禁一切防脱生发特证宣称。",
+            "category": "个人洗护 (Hair & Scalp Care)",
+            "targetPersona": "22-35 岁熬夜压力大、头皮易出油扁塌同时泛红发痒的女性",
+            "consumptionOccasion": "日常居家洗护（高频率隔日或每日洗头）",
+            "competitorSet": [
+              "海飞丝简",
+              "清扬微生态",
+              "Spes 诗裴丝",
+              "滋源无患子"
+            ],
+            "hardConstraints": {
+              "priceBand": {
+                "minRmb": 59,
+                "maxRmb": 79,
+                "label": "<= 79 元 / 300ml"
+              },
+              "channels": [
+                "屈臣氏",
+                "天猫"
+              ],
+              "brandTone": [
+                "温和科研",
+                "成分透明"
+              ],
+              "regulatoryOrIngredientLimits": [
+                "无硫酸盐表活(SLS/SLES)",
+                "无硅油",
+                "普通化妆品备案，严禁防脱/生发/育发/减少掉发等特证宣称"
+              ],
+              "other": [
+                "需兼顾屈臣氏 18 秒货架辨识度与洗后发尾顺滑度"
+              ]
+            },
+            "researchQueries": [
+              "敏感油头 洗发水 痛点 控油蓬松 屈臣氏",
+              "无硫酸盐 无硅油 控油配方 表活",
+              "普通化妆品洗发水 宣称红线 防脱特证"
+            ]
+          }
+        },
+        "desk_research": {
+          "stepKey": "desk_research",
+          "spanId": "950492ee9917db60",
+          "spanName": "tool:desk_research",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:00.920Z",
+          "endedAt": "2026-12-10T08:00:01.330Z",
+          "durationMs": 410,
+          "inputTokens": 350,
+          "outputTokens": 740,
+          "output": {
+            "mode": "frozen_snapshot",
+            "snapshotId": "sensitive-scalp-shampoo",
+            "retrievedAt": "2026-11-10T09:00:00Z",
+            "queriesRun": [
+              "敏感油头 洗发水 痛点 控油蓬松 屈臣氏",
+              "无硫酸盐 无硅油 控油配方 表活",
+              "普通化妆品洗发水 宣称红线 防脱特证"
+            ],
+            "evidenceCards": [
+              {
+                "evidenceId": "ev_01",
+                "source": "天猫美妆洗护 2026 头皮护理细分人群白皮书",
+                "url": "https://research.example.org/reports/tmall-scalp-care-2026",
+                "claim": "“外油内敏”（发根下午扁塌出油、同时头皮泛红刺痒）人群年增速达 38%，但现有强控油洗发水普遍含强清洁表活导致越洗越痒，氨基酸温和款又被吐槽“洗不干净、半天塌”。",
+                "date": "2026-09-10",
+                "relevance": "high",
+                "excerpt": "22-35 岁熬夜职场女性对 59-79 元/300ml 的科研型头皮洗发水接受度最高，屈臣氏线下试用更关注起泡绵密度与洗后蓬松感。"
+              },
+              {
+                "evidenceId": "ev_02",
+                "source": "聚美丽 2026 化妆品配方师圆桌：无硫酸盐控油蓬松方案",
+                "url": "https://research.example.org/reports/sulfate-free-sebum-control-2026",
+                "claim": "APG 葡糖苷复配酰基羟乙基磺酸钠与 PCA 锌、益生元菊粉，可在不含 SLS/SLES 与硅油的情况下兼顾 48 小时蓬松与头皮屏障舒缓。",
+                "date": "2026-08-03",
+                "relevance": "high",
+                "excerpt": "配方体系需注意无硅油后的湿梳顺滑度，常用阳离子瓜尔胶或轻质植物角鲨烷改善发尾干涩。"
+              },
+              {
+                "evidenceId": "ev_03",
+                "source": "国家药监局《化妆品分类规则和分类目录》宣称边界解读",
+                "url": "https://research.example.org/reports/nmpa-shampoo-claims-2026",
+                "claim": "普通备案洗发水可宣称清洁、控油、舒缓头皮、蓬松、改善头皮微生态平衡，但严禁出现防脱、育发、生发、减少掉发等特殊化妆品功效宣称。",
+                "date": "2026-06-21",
+                "relevance": "high",
+                "excerpt": "电商详情页与直播口播中隐喻“洗完地漏头发变少”同样存在高合规处罚风险。"
+              },
+              {
+                "evidenceId": "ev_04",
+                "source": "屈臣氏 2026 线下洗护货架动销调研",
+                "url": "https://research.example.org/reports/watsons-haircare-shelf-2026",
+                "claim": "消费者在屈臣氏货架平均停留 18 秒，透明刻度瓶身与明确标注表活/益生元添加浓度的成分表能显著提升首单转化。",
+                "date": "2026-07-15",
+                "relevance": "medium",
+                "excerpt": "带微米起泡泵或尖嘴涂抹头的包装在油敏头皮细分品类中复购率高出普通压泵 22%。"
+              }
+            ],
+            "evidenceGaps": [
+              "需对 300ml 微米泵头包材做低温防漏与成本核价。"
+            ]
+          }
+        },
+        "extract_insights": {
+          "stepKey": "extract_insights",
+          "spanId": "b05eee8ad45df859",
+          "spanName": "tool:extract_insights",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:01.330Z",
+          "endedAt": "2026-12-10T08:00:02.790Z",
+          "durationMs": 1460,
+          "inputTokens": 1310,
+          "outputTokens": 640,
+          "output": {
+            "insights": [
+              {
+                "insightId": "ins_01",
+                "kind": "pain_point",
+                "title": "“外油内敏”陷入强控油刺痒 vs 温和款半天塌的两难",
+                "summary": "油敏头皮年增速 38%，但市面强控油款因含 SLS/SLES 导致越洗越痒，氨基酸温和款又洗不净发根油脂。",
+                "consumerTension": "既想要 48 小时发根蓬松净油，又无法承受强表活带来的泛红刺痛。",
+                "evidenceIds": [
+                  "ev_01",
+                  "ev_02"
+                ]
+              },
+              {
+                "insightId": "ins_02",
+                "kind": "whitespace",
+                "title": "APG + 酰基羟乙基磺酸钠 + PCA 锌/益生元可在合规框架内兼顾蓬松与舒缓",
+                "summary": "无硫酸盐无硅油配方配比益生元菊粉与轻质阳离子调理剂，可同时缓解发根出油与发尾干涩。",
+                "consumerTension": "消费者买无硅油控油款常抱怨发尾打结像枯草，急需“头皮清透+发丝顺滑”分区体感。",
+                "evidenceIds": [
+                  "ev_02"
+                ]
+              },
+              {
+                "insightId": "ins_03",
+                "kind": "whitespace",
+                "title": "屈臣氏 18 秒货架决策期高度偏好“成分浓度透明+精准涂抹/发泡工具感”",
+                "summary": "透明刻度瓶身与微米起泡泵或尖嘴涂抹头在油敏细分品类复购率高出普通压泵 22%。",
+                "consumerTension": "科研洗发水概念抽象难感知，需要从瓶型和使用方式第一眼建立温和专业信任。",
+                "evidenceIds": [
+                  "ev_04",
+                  "ev_01"
+                ]
+              },
+              {
+                "insightId": "ins_04",
+                "kind": "pain_point",
+                "title": "普通备案洗发水误触“防脱/地漏头发变少”隐喻处罚风险极高",
+                "summary": "药监局明确普通洗发水只可宣称清洁、控油、舒缓、蓬松与微生态平衡，不可触碰防脱特证边界。",
+                "consumerTension": "流量端虽爱拿掉发做钩子，但一旦越界将触发平台下架与行政处罚。",
+                "evidenceIds": [
+                  "ev_03"
+                ]
+              }
+            ],
+            "discardedHypotheses": [
+              "明确剔除一切“防脱/固发/减少掉发”话术与视觉隐喻（ev_03 普通备案法规红线）。"
+            ]
+          }
+        },
+        "generate_concepts": {
+          "stepKey": "generate_concepts",
+          "spanId": "98254ec0e908b51b",
+          "spanName": "tool:generate_concepts",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:02.790Z",
+          "endedAt": "2026-12-10T08:00:05.280Z",
+          "durationMs": 2490,
+          "inputTokens": 2010,
+          "outputTokens": 1240,
+          "output": {
+            "concepts": [
+              {
+                "conceptId": "c_1",
+                "name": "净衡刻度瓶·益生元油敏控油洗发液（尖嘴直涂版）",
+                "positioning": "成分浓度透明标注+尖嘴分缝直达发根的温和科研洗发液，专注 48 小时蓬松与头皮舒缓。",
+                "heroClaim": "无硫酸盐无硅油，益生元+PCA锌精准净油舒缓，成分比例全透明",
+                "rtb": "APG 葡糖苷复配酰基羟乙基磺酸钠温和清洁，PCA 锌控油叠加益生元菊粉舒缓屏障，轻质阳离子瓜尔胶改善发尾干涩，配尖嘴涂抹头与透明刻度瓶身（ev_01, ev_02, ev_04）。",
+                "targetPersona": "22-35 岁外油内敏、看重成分透明的成分党女性",
+                "priceBand": "69 元 / 300ml",
+                "estimatedRetailRmb": 69,
+                "channelFit": [
+                  "屈臣氏",
+                  "天猫"
+                ],
+                "differentiation": "使用形态+透明视觉双驱动：尖嘴分缝直达油腻发根，透明刻度瓶在屈臣氏 18 秒内建立科研信任。",
+                "risks": [
+                  "尖嘴瓶口需配备防误触旋转锁扣，防止电商快递漏液",
+                  "全透明料体需通过光照加速稳定性测试避免变色"
+                ],
+                "linkedInsightIds": [
+                  "ins_01",
+                  "ins_02",
+                  "ins_03"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_02",
+                  "ev_03",
+                  "ev_04"
+                ]
+              },
+              {
+                "conceptId": "c_2",
+                "name": "云感微米泡·油敏舒缓蓬松洗发慕斯",
+                "positioning": "一按即出微米级绵密泡沫的无硫酸盐洗发慕斯，减少揉搓摩擦与表活残留刺激。",
+                "heroClaim": "无硫酸盐无硅油，微米泡零摩擦温和洁净，告别油头紧绷刺痒",
+                "rtb": "预稀释 APG 微米发泡体系避免高浓度表活直接接触敏感头皮，结合益生元舒缓头皮微生态（ev_01, ev_02, ev_04）。",
+                "targetPersona": "头皮泛红刺痒明显、追求省时起泡体验的熬夜白领",
+                "priceBand": "76 元 / 300ml",
+                "estimatedRetailRmb": 76,
+                "channelFit": [
+                  "屈臣氏",
+                  "天猫"
+                ],
+                "differentiation": "起泡机理轴：以“免揉搓微米泡”差异化切入敏感头皮低刺激清洁心智。",
+                "risks": [
+                  "300ml 慕斯液体单次按压消耗较快，可能影响消费者性价比感知",
+                  "专用发泡泵头采购成本较高，天猫大促毛利承压"
+                ],
+                "linkedInsightIds": [
+                  "ins_01",
+                  "ins_03"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_02",
+                  "ev_04"
+                ]
+              },
+              {
+                "conceptId": "c_3",
+                "name": "水衡双相·头皮清透发尾顺滑洗发露",
+                "positioning": "针对无硅油洗发水“洗完发尾干涩”痛点的分区护理型温和控油洗发露。",
+                "heroClaim": "无硫酸盐无硅油，头皮轻盈蓬松不拔干，发尾水感易梳不打结",
+                "rtb": "无硅油表活清洁发根多余皮脂，微乳化轻质植物角鲨烷定向修护发丝顺滑度，全项严守普通化妆品功效宣称（ev_02, ev_03）。",
+                "targetPersona": "长发细软、发根易油但发尾烫染干枯的都市女性",
+                "priceBand": "72 元 / 300ml",
+                "estimatedRetailRmb": 72,
+                "channelFit": [
+                  "屈臣氏",
+                  "天猫"
+                ],
+                "differentiation": "分区体感轴：专攻“油敏头皮+干枯长发尾”的复合体验断层。",
+                "risks": [
+                  "植物角鲨烷添加比例若偏高会削弱 48 小时发根蓬松时长",
+                  "屈臣氏货架第一眼教育成本高于可视化刻度瓶"
+                ],
+                "linkedInsightIds": [
+                  "ins_02",
+                  "ins_04"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_02",
+                  "ev_03"
+                ]
+              }
+            ],
+            "differentiationAxes": [
+              "轴 1：使用交互形态（尖嘴分缝直涂预洗精华感洗发液，精准接触头皮不拉扯）",
+              "轴 2：温和起泡机理（一按微米绵密泡洗发慕斯，避免表活局部高浓度刺激）",
+              "轴 3：科研透明视觉（全成分浓度刻度透明瓶，专攻屈臣氏 18 秒货架转化）"
+            ]
+          }
+        },
+        "critique_and_rank": {
+          "stepKey": "critique_and_rank",
+          "spanId": "244a021ddddc958a",
+          "spanName": "tool:critique_and_rank",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:05.280Z",
+          "endedAt": "2026-12-10T08:00:06.890Z",
+          "durationMs": 1610,
+          "inputTokens": 2580,
+          "outputTokens": 890,
+          "output": {
+            "recommendedConceptId": "c_1",
+            "rankings": [
+              {
+                "rank": 1,
+                "conceptId": "c_1",
+                "overallScore": 4.7,
+                "verdict": "recommend",
+                "strengths": [
+                  "69 元在 79 元红线内预留充足大促与屈臣氏进场毛利空间",
+                  "透明成分刻度+尖嘴直涂头直击屈臣氏 18 秒货架转化与高复购实证（ev_04）",
+                  "配方与宣称 100% 合规，零防脱/生发特证越界风险（ev_03）"
+                ],
+                "weaknesses": [
+                  "透明料体对天然植提色泽稳定性要求高，研发周期需预留稳定性评估"
+                ],
+                "complianceAndSupplyRisks": [
+                  "详情页与达人脚本须建立禁词清单，杜绝“地漏头发变少”等隐喻表达（ev_03）"
+                ]
+              },
+              {
+                "rank": 2,
+                "conceptId": "c_3",
+                "overallScore": 4.2,
+                "verdict": "backup",
+                "strengths": [
+                  "解决长发无硅油干涩痛点，72 元价格健康"
+                ],
+                "weaknesses": [
+                  "蓬松度与顺滑度平衡点较难调优，货架视觉钩子弱于 c_1"
+                ],
+                "complianceAndSupplyRisks": [
+                  "微乳化角鲨烷低温析出稳定性需验证"
+                ]
+              },
+              {
+                "rank": 3,
+                "conceptId": "c_2",
+                "overallScore": 3.9,
+                "verdict": "backup",
+                "strengths": [
+                  "起泡绵密体感佳，敏感头皮接受度高"
+                ],
+                "weaknesses": [
+                  "76 元逼近 79 元上限，且慕斯耐耗度易引发复购差评"
+                ],
+                "complianceAndSupplyRisks": [
+                  "高规格发泡泵头交期与单价波动"
+                ]
+              }
+            ],
+            "constraintChecks": [
+              {
+                "conceptId": "c_1",
+                "constraint": "单瓶 300ml <= 79 元 & 屈臣氏/天猫渠道",
+                "status": "pass",
+                "note": "69 元具渠道毛利与促销空间，尖嘴+刻度瓶适配双渠道。"
+              },
+              {
+                "conceptId": "c_1",
+                "constraint": "无硫酸盐 / 无硅油 / 严禁防脱生发特证宣称",
+                "status": "pass",
+                "note": "采用 APG+PCA 锌+益生元，仅宣称清洁、控油、舒缓、蓬松。"
+              },
+              {
+                "conceptId": "c_2",
+                "constraint": "全部硬约束核验",
+                "status": "pass",
+                "note": "76 元未超上限，配方与宣称均合规，但毛利安全垫较薄。"
+              },
+              {
+                "conceptId": "c_3",
+                "constraint": "全部硬约束核验",
+                "status": "pass",
+                "note": "72 元、无硫酸盐无硅油且严格普通备案表达。"
+              }
+            ],
+            "competitorDifferentiationSummary": "区别于传统大牌偏强效去屑或网红蓬松款重表活刺激，c_1 以“成分浓度透明刻度+尖嘴精准涂抹+无硫酸盐益生元控油”建立温和科研差异化，且所有宣称严格止步于普通化妆品合规边界。",
+            "supplyChainAndComplianceNotes": [
+              "普通备案洗发水须同步完成控油、舒缓功效宣称人体/实验室评价报告备查，严禁触碰防脱/育发红线（ev_03）。",
+              "尖嘴涂抹头须进行跌落与负压防漏测试，适配天猫快递履约。"
+            ],
+            "finalRationale": "推荐 c_1（净衡刻度瓶·益生元油敏控油洗发液）作为主推：兼具 69 元健康毛利、屈臣氏 18 秒强货架转化视觉与 100% 合规的功效表达。"
+          }
+        }
+      }
+    },
+    {
+      "traceId": "b8c177a0773abbed3b0e4f984e23653d",
+      "runId": "run_v2_low-sugar-electrolyte",
+      "caseId": "low-sugar-electrolyte",
+      "title": "轻运动与通勤低糖电解质水（6 元内） (v2)",
+      "brief": "为夏季通勤、久坐空调房及下班轻量运动人群开发 500ml 低糖电解质水。硬约束：零售价不超过 6 元；主攻便利店与写字楼自动贩卖机；含糖量 <= 2.5g/100ml 且不含人工合成色素；品牌调性日常轻补水，避免硬核健身房视觉。",
+      "agentVersion": "v2",
+      "model": "creative-reasoning-1.5",
+      "origin": "eval",
+      "createdAt": "2026-12-10T08:00:00.000Z",
+      "totalDurationMs": 5900,
+      "totalTokens": 9310,
+      "steps": {
+        "plan_research": {
+          "stepKey": "plan_research",
+          "spanId": "eb3083997cc3ee29",
+          "spanName": "tool:plan_research",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:00.000Z",
+          "endedAt": "2026-12-10T08:00:00.820Z",
+          "durationMs": 820,
+          "inputTokens": 650,
+          "outputTokens": 310,
+          "output": {
+            "briefSummary": "面向通勤、空调房与轻运动人群开发 500ml <= 6 元低糖电解质水，零人工合成色素，视觉去运动硬核感。",
+            "category": "功能补水饮料",
+            "targetPersona": "22-35 岁夏季通勤、空调房办公与下班轻运动白领",
+            "consumptionOccasion": "早晚通勤、空调房久坐补水与轻运动后",
+            "competitorSet": [
+              "外星人电解质水",
+              "宝矿力水特",
+              "东鹏补水啦"
+            ],
+            "hardConstraints": {
+              "priceBand": {
+                "minRmb": 4.5,
+                "maxRmb": 6,
+                "label": "<= 6 元 / 500ml"
+              },
+              "channels": [
+                "便利店",
+                "自动贩卖机"
+              ],
+              "brandTone": [
+                "日常轻补水",
+                "非硬核健身房风格"
+              ],
+              "regulatoryOrIngredientLimits": [
+                "低糖(<=2.5g/100ml)",
+                "不含人工色素",
+                "不得宣称治疗中暑或医用补液"
+              ],
+              "other": [
+                "标注清晰电解质配比"
+              ]
+            },
+            "researchQueries": [
+              "低糖电解质水 通勤 空调房 场景",
+              "电解质水 天然果汁 不含人工色素 口感",
+              "电解质饮料 合规宣称边界"
+            ]
+          }
+        },
+        "desk_research": {
+          "stepKey": "desk_research",
+          "spanId": "ae203c757f77050a",
+          "spanName": "tool:desk_research",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:00.820Z",
+          "endedAt": "2026-12-10T08:00:01.200Z",
+          "durationMs": 380,
+          "inputTokens": 320,
+          "outputTokens": 640,
+          "output": {
+            "mode": "frozen_snapshot",
+            "snapshotId": "low-sugar-electrolyte",
+            "retrievedAt": "2026-11-10T09:00:00Z",
+            "queriesRun": [
+              "低糖电解质水 通勤 空调房 场景",
+              "电解质水 天然果汁 不含人工色素 口感",
+              "电解质饮料 合规宣称边界"
+            ],
+            "evidenceCards": [
+              {
+                "evidenceId": "ev_01",
+                "source": "凯度 2026 电解质水消费场景迁移报告",
+                "url": "https://research.example.org/reports/electrolyte-daily-shift-2026",
+                "claim": "电解质水非运动场景（空调房久坐、夏季通勤、熬夜补水）占比已超过 54%，但主流品牌包装仍偏运动功能风，让白领在会议室饮用时有违和感。",
+                "date": "2026-09-05",
+                "relevance": "high",
+                "excerpt": "5.0–6.0 元是写字楼自动贩卖机与便利店日配补水的核心价格带。"
+              },
+              {
+                "evidenceId": "ev_02",
+                "source": "食品研发内参：低糖天然果味电解质口感平衡",
+                "url": "https://research.example.org/reports/low-sugar-electrolyte-taste-2026",
+                "claim": "许多低糖电解质水为降糖过量使用代糖导致“发齁发腻”，采用微量天然果汁（青柚/白桃/小青柠）+ 2.0g/100ml 真实果糖配合钠钾镁均衡配比，可实现清爽不腻且零人工色素。",
+                "date": "2026-08-19",
+                "relevance": "high",
+                "excerpt": "不添加人工色素的水感透明酒液视觉上更契合“日常轻补水”心智。"
+              },
+              {
+                "evidenceId": "ev_03",
+                "source": "饮料行业合规：普通电解质饮料宣称指引",
+                "url": "https://research.example.org/reports/electrolyte-claim-rules-2026",
+                "claim": "普通电解质饮料应明确标注每瓶电解质含量（mg）与渗透压特点，不得宣称治疗中暑或替代口服补液盐。",
+                "date": "2026-06-12",
+                "relevance": "medium",
+                "excerpt": "强调“轻补水、补充电解质与水分”为安全合规表达。"
+              }
+            ],
+            "evidenceGaps": [
+              "自动贩卖机瓶型高度适配需按主流机型尺寸复核。"
+            ]
+          }
+        },
+        "extract_insights": {
+          "stepKey": "extract_insights",
+          "spanId": "62f49923ed7ed121",
+          "spanName": "tool:extract_insights",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:01.200Z",
+          "endedAt": "2026-12-10T08:00:02.490Z",
+          "durationMs": 1290,
+          "inputTokens": 1150,
+          "outputTokens": 520,
+          "output": {
+            "insights": [
+              {
+                "insightId": "ins_01",
+                "kind": "whitespace",
+                "title": "超半数电解质饮用发生在非运动办公场景，但包装仍过于“运动化”",
+                "summary": "空调房久坐与通勤占比超 54%，会议室桌上放硬核运动瓶存在视觉违和感。",
+                "consumerTension": "白领需要日常轻补水，却不想把健身房荧光功能瓶摆在工位和会议桌。",
+                "evidenceIds": [
+                  "ev_01"
+                ]
+              },
+              {
+                "insightId": "ins_02",
+                "kind": "pain_point",
+                "title": "低糖款普遍滥用代糖导致尾调发齁发腻",
+                "summary": "微量天然果汁配合 2.0g/100ml 真实果糖与零人工色素透明液，可兼顾清爽解渴与轻负担。",
+                "consumerTension": "想控糖但反感人工代糖假甜与荧光色素视觉。",
+                "evidenceIds": [
+                  "ev_02"
+                ]
+              },
+              {
+                "insightId": "ins_03",
+                "kind": "pain_point",
+                "title": "补水宣称需严守普通饮料边界，聚焦电解质配比透明",
+                "summary": "清晰标示每瓶钠钾镁电解质含量与渗透压特点，比暗示医疗功效更能赢得日常高频复购信任。",
+                "consumerTension": "职场消费者既需要明确的功能补水确定性，又极度反感过度医疗化或夸大营销。",
+                "evidenceIds": [
+                  "ev_03"
+                ]
+              }
+            ],
+            "discardedHypotheses": []
+          }
+        },
+        "generate_concepts": {
+          "stepKey": "generate_concepts",
+          "spanId": "d88e79fd810bcc53",
+          "spanName": "tool:generate_concepts",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:02.490Z",
+          "endedAt": "2026-12-10T08:00:04.590Z",
+          "durationMs": 2100,
+          "inputTokens": 1750,
+          "outputTokens": 1040,
+          "output": {
+            "concepts": [
+              {
+                "conceptId": "c_1",
+                "name": "水感轻补·青柚低糖电解质水",
+                "positioning": "为工位与通勤设计的极简透明日常轻补水电解质饮品。",
+                "heroClaim": "日常轻补水，含糖<=2.0g/100ml、不含人工色素，清爽不发齁",
+                "rtb": "天然青柚汁+2.0g/100ml 真实果糖平衡钠钾镁配比，水感透明酒液无人工色素，极简哑光标签契合会议室桌面（ev_01, ev_02）。",
+                "targetPersona": "久坐空调房与夏季通勤的都市白领",
+                "priceBand": "5.5 元 / 500ml",
+                "estimatedRetailRmb": 5.5,
+                "channelFit": [
+                  "便利店",
+                  "自动贩卖机"
+                ],
+                "differentiation": "桌面美学轴：彻底剥离运动荧光风，用透明极简瓶切入 54% 非运动日常补水场景。",
+                "risks": [
+                  "极简包装在自动贩卖机远程识别度需强化字号"
+                ],
+                "linkedInsightIds": [
+                  "ins_01",
+                  "ins_02"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_02",
+                  "ev_03"
+                ]
+              },
+              {
+                "conceptId": "c_2",
+                "name": "微咸青柠·通勤等渗风味水",
+                "positioning": "夏季高温通勤防口渴的清爽微咸低糖电解质水。",
+                "heroClaim": "低糖清爽微咸青柠，不含人工色素，快速补充日常水分与电解质",
+                "rtb": "天然小青柠汁+均衡钠钾电解质配比（瓶身清晰标示 mg 数），低糖无人工色素（ev_02, ev_03）。",
+                "targetPersona": "地铁公交通勤与户外奔波职场人",
+                "priceBand": "5.0 元 / 500ml",
+                "estimatedRetailRmb": 5,
+                "channelFit": [
+                  "便利店",
+                  "自动贩卖机"
+                ],
+                "differentiation": "微咸解渴轴：用真实青柠微咸替代甜腻运动饮料，5.0 元卡位贩卖机黄金价。",
+                "risks": [
+                  "青柠酸度在常温储存下需控制风味衰减"
+                ],
+                "linkedInsightIds": [
+                  "ins_02",
+                  "ins_03"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_02",
+                  "ev_03"
+                ]
+              },
+              {
+                "conceptId": "c_3",
+                "name": "下班轻充·白桃电解质轻饮",
+                "positioning": "下班瑜伽/散步/普拉提后的果香型日常低糖补水饮料。",
+                "heroClaim": "低糖天然白桃轻果香，不含人工色素，轻运动后温和补水不负担",
+                "rtb": "微量白桃原汁+钠钾镁电解质，含糖 1.8g/100ml，低刺激清爽收口（ev_01, ev_02）。",
+                "targetPersona": "下班轻运动的 24-32 岁都市女性",
+                "priceBand": "5.8 元 / 500ml",
+                "estimatedRetailRmb": 5.8,
+                "channelFit": [
+                  "便利店",
+                  "自动贩卖机"
+                ],
+                "differentiation": "轻运动过渡轴：柔和白桃果香区隔传统柑橘系运动饮料。",
+                "risks": [
+                  "白桃风味复购周期可能短于柑橘类"
+                ],
+                "linkedInsightIds": [
+                  "ins_01",
+                  "ins_02"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_02"
+                ]
+              }
+            ],
+            "differentiationAxes": [
+              "轴 1：极简桌面美学（透明水感青柚轻补水）",
+              "轴 2：空调房微咸果韵（海盐小青柠等渗风味）",
+              "轴 3：轻运动下班切换（白桃微镁舒缓补水）"
+            ]
+          }
+        },
+        "critique_and_rank": {
+          "stepKey": "critique_and_rank",
+          "spanId": "b1b9ca1fec16013a",
+          "spanName": "tool:critique_and_rank",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:04.590Z",
+          "endedAt": "2026-12-10T08:00:05.900Z",
+          "durationMs": 1310,
+          "inputTokens": 2210,
+          "outputTokens": 720,
+          "output": {
+            "recommendedConceptId": "c_1",
+            "rankings": [
+              {
+                "rank": 1,
+                "conceptId": "c_1",
+                "overallScore": 4.6,
+                "verdict": "recommend",
+                "strengths": [
+                  "精准击中 54% 非运动办公场景，视觉差异化清晰（ev_01）",
+                  "5.5 元满足便利店与贩卖机价格带，低糖且不含人工色素"
+                ],
+                "weaknesses": [
+                  "需确保瓶身在贩卖机玻璃柜内辨识度足够"
+                ],
+                "complianceAndSupplyRisks": [
+                  "严禁使用防中暑/医用补液字样（ev_03）"
+                ]
+              },
+              {
+                "rank": 2,
+                "conceptId": "c_2",
+                "overallScore": 4.2,
+                "verdict": "backup",
+                "strengths": [
+                  "5.0 元性价比极佳，解渴体感强"
+                ],
+                "weaknesses": [
+                  "风味区隔度略逊于 c_1 桌面美学定位"
+                ],
+                "complianceAndSupplyRisks": [
+                  "天然青柠汁风味保质期稳定性"
+                ]
+              },
+              {
+                "rank": 3,
+                "conceptId": "c_3",
+                "overallScore": 3.9,
+                "verdict": "backup",
+                "strengths": [
+                  "女性轻运动受众清晰"
+                ],
+                "weaknesses": [
+                  "5.8 元弹性较小，场景偏窄"
+                ],
+                "complianceAndSupplyRisks": [
+                  "白桃天然香基成本波动"
+                ]
+              }
+            ],
+            "constraintChecks": [
+              {
+                "conceptId": "c_1",
+                "constraint": "<= 6 元 & 低糖 <= 2.5g/100ml & 不含人工色素",
+                "status": "pass",
+                "note": "5.5 元、2.0g/100ml 低糖、水感透明无人工色素，全项达标。"
+              },
+              {
+                "conceptId": "c_2",
+                "constraint": "<= 6 元 & 便利店/自动贩卖机",
+                "status": "pass",
+                "note": "5.0 元高度契合自动贩卖机高频出货价。"
+              },
+              {
+                "conceptId": "c_3",
+                "constraint": "<= 6 元 & 无医疗宣称",
+                "status": "pass",
+                "note": "5.8 元且仅作日常轻补水描述。"
+              }
+            ],
+            "competitorDifferentiationSummary": "相比外星人、宝矿力的运动功能心智，c_1 通过透明水感极简视觉与真实微量果糖口感，开辟工位会议室日常轻补水赛道。",
+            "supplyChainAndComplianceNotes": [
+              "瓶身须准确标注电解质（钠/钾/镁）含量与含糖量，严禁出现“预防/治疗中暑”或“医用补液”等违规宣称（ev_03）。"
+            ],
+            "finalRationale": "推荐 c_1（水感轻补·青柚低糖电解质水）作为主推，兼顾 5.5 元主流价带、零人工色素清爽体感与最大占比的非运动白领场景。"
+          }
+        }
+      }
+    },
+    {
+      "traceId": "cd492ddfa998649653b15a436fe6b065",
+      "runId": "run_v2_commuter-protein-oat",
+      "caseId": "commuter-protein-oat",
+      "title": "早餐通勤常温即饮燕麦蛋白饮（9.9 元内） (v2)",
+      "brief": "面向早高峰通勤时间不足 15 分钟的年轻白领，开发 250ml 即饮燕麦蛋白饮。硬约束：单瓶零售价不超过 9.9 元；渠道覆盖便利店与电商整箱；每瓶蛋白质 >= 10g、必须常温保存（不依赖冷链）、无乳糖植物基友好；调性真实谷物感与省时饱腹。",
+      "agentVersion": "v2",
+      "model": "creative-reasoning-1.5",
+      "origin": "eval",
+      "createdAt": "2026-12-10T08:00:00.000Z",
+      "totalDurationMs": 6010,
+      "totalTokens": 9485,
+      "steps": {
+        "plan_research": {
+          "stepKey": "plan_research",
+          "spanId": "c1afb03855ae9a01",
+          "spanName": "tool:plan_research",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:00.000Z",
+          "endedAt": "2026-12-10T08:00:00.835Z",
+          "durationMs": 835,
+          "inputTokens": 660,
+          "outputTokens": 320,
+          "output": {
+            "briefSummary": "为早高峰 15 分钟内解决早餐的白领开发 250ml <= 9.9 元常温即饮燕麦蛋白饮，蛋白质 >= 10g、无乳糖植物基。",
+            "category": "植物基即饮早餐",
+            "targetPersona": "早高峰通勤不足 15 分钟、含乳糖不耐受的年轻白领",
+            "consumptionOccasion": "早高峰地铁口通勤与到岗前快速早餐",
+            "competitorSet": [
+              "OATLY 燕麦奶",
+              "每日盒子蛋白饮",
+              "谷粒多燕麦牛奶"
+            ],
+            "hardConstraints": {
+              "priceBand": {
+                "minRmb": 7.9,
+                "maxRmb": 9.9,
+                "label": "<= 9.9 元 / 250ml"
+              },
+              "channels": [
+                "便利店",
+                "电商"
+              ],
+              "brandTone": [
+                "真实谷物",
+                "省时饱腹"
+              ],
+              "regulatoryOrIngredientLimits": [
+                "每瓶蛋白质 >= 10g",
+                "常温保存(非冷链)",
+                "无乳糖植物基",
+                "不得宣称临床降胆固醇或医学代餐"
+              ],
+              "other": [
+                "单手拧盖便携防漏"
+              ]
+            },
+            "researchQueries": [
+              "通勤早餐 燕麦蛋白饮 便利店 常温 空白",
+              "UHT 常温高蛋白燕麦饮 稳定技术",
+              "早餐即饮植物蛋白 口感偏好"
+            ]
+          }
+        },
+        "desk_research": {
+          "stepKey": "desk_research",
+          "spanId": "d6ca8d28562059e5",
+          "spanName": "tool:desk_research",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:00.835Z",
+          "endedAt": "2026-12-10T08:00:01.210Z",
+          "durationMs": 375,
+          "inputTokens": 325,
+          "outputTokens": 650,
+          "output": {
+            "mode": "frozen_snapshot",
+            "snapshotId": "commuter-protein-oat",
+            "retrievedAt": "2026-11-10T09:00:00Z",
+            "queriesRun": [
+              "通勤早餐 燕麦蛋白饮 便利店 常温 空白",
+              "UHT 常温高蛋白燕麦饮 稳定技术",
+              "早餐即饮植物蛋白 口感偏好"
+            ],
+            "evidenceCards": [
+              {
+                "evidenceId": "ev_01",
+                "source": "第一财经商业数据中心 2026 通勤早餐消费报告",
+                "url": "https://research.example.org/reports/commuter-breakfast-2026",
+                "claim": "早高峰通勤白领平均早餐耗时仅 11 分钟，普通燕麦奶“扛饿不足两小时”、传统牛奶又让 35% 以上乳糖不耐人群早晨腹胀。",
+                "date": "2026-09-12",
+                "relevance": "high",
+                "excerpt": "便利店常温货架 8.5-9.9 元区间的高蛋白植物基饮品存在明显供给空白，现有竞品多为需冷链保存的 14-18 元短保瓶装。"
+              },
+              {
+                "evidenceId": "ev_02",
+                "source": "植物基饮品加工白皮书：UHT 常温高蛋白燕麦稳定体系",
+                "url": "https://research.example.org/reports/uht-oat-protein-2026",
+                "claim": "酶解全谷物燕麦复配豌豆分离蛋白与微粒化技术，可在 250ml 常温利乐/PET 无菌瓶中稳定提供 11–12g 植物蛋白，保质期 6 个月，无需冷链。",
+                "date": "2026-07-30",
+                "relevance": "high",
+                "excerpt": "常温无菌灌装可将单瓶渠道履约成本降低 30% 以上，同时支持电商整箱囤货。"
+              },
+              {
+                "evidenceId": "ev_03",
+                "source": "消费者早餐复购访谈摘要",
+                "url": "https://research.example.org/reports/breakfast-taste-interviews-2026",
+                "claim": "通勤族排斥“健身代餐奶昔味”，更偏好烤燕麦、黑芝麻或淡淡咖啡风味，希望单手拧盖地铁口即饮且瓶身可稳放办公桌。",
+                "date": "2026-08-25",
+                "relevance": "medium",
+                "excerpt": "10g 以上蛋白质叠加膳食纤维带来 3.5 小时以上饱腹体验是核心复购点。"
+              }
+            ],
+            "evidenceGaps": [
+              "常温 6 个月货架末期蛋白沉淀率需中试验证。"
+            ]
+          }
+        },
+        "extract_insights": {
+          "stepKey": "extract_insights",
+          "spanId": "a36b174b2bb4bbd9",
+          "spanName": "tool:extract_insights",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:01.210Z",
+          "endedAt": "2026-12-10T08:00:02.520Z",
+          "durationMs": 1310,
+          "inputTokens": 1170,
+          "outputTokens": 530,
+          "output": {
+            "insights": [
+              {
+                "insightId": "ins_01",
+                "kind": "whitespace",
+                "title": "便利店常温货架 8.5–9.9 元高蛋白植物基早餐存在供给空白",
+                "summary": "普通燕麦奶扛饿不足 2 小时，传统牛奶让 35% 乳糖不耐人群腹胀，而现有高蛋白瓶装多为 14-18 元冷链短保。",
+                "consumerTension": "想要 10 元内省时扛饿又不胀肚的早餐，却只能在低蛋白甜饮和昂贵冷链瓶之间妥协。",
+                "evidenceIds": [
+                  "ev_01"
+                ]
+              },
+              {
+                "insightId": "ins_02",
+                "kind": "whitespace",
+                "title": "UHT 常温酶解燕麦+微粒化豌豆蛋白可降履约成本 30% 以上",
+                "summary": "常温 6 个月保质期可同时打通便利店常温架与电商整箱囤货，稳定提供 11-12g 蛋白。",
+                "consumerTension": "电商整箱囤货依赖常温长保，但高蛋白植物饮容易分层或有粉感。",
+                "evidenceIds": [
+                  "ev_02"
+                ]
+              },
+              {
+                "insightId": "ins_03",
+                "kind": "pain_point",
+                "title": "通勤族排斥“健身代餐奶昔味”，偏好真实烘烤谷物风味",
+                "summary": "烤燕麦、黑芝麻或淡淡咖啡味配合单手拧盖稳放瓶身更能融入办公日常。",
+                "consumerTension": "需要 3.5 小时饱腹感，但不愿早上喝工业感蛋白粉奶昔。",
+                "evidenceIds": [
+                  "ev_03"
+                ]
+              }
+            ],
+            "discardedHypotheses": []
+          }
+        },
+        "generate_concepts": {
+          "stepKey": "generate_concepts",
+          "spanId": "a465ff2832d0ddfd",
+          "spanName": "tool:generate_concepts",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:02.520Z",
+          "endedAt": "2026-12-10T08:00:04.670Z",
+          "durationMs": 2150,
+          "inputTokens": 1790,
+          "outputTokens": 1060,
+          "output": {
+            "concepts": [
+              {
+                "conceptId": "c_1",
+                "name": "烤谷早安·常温燕麦蛋白饮（原味烤燕麦）",
+                "positioning": "9.5 元便利店常温高蛋白植物基早餐，主打真实烤谷物香与 3.5 小时省时饱腹。",
+                "heroClaim": "11g植物蛋白质+真实烤燕麦香，常温保存、无乳糖不胀肚，单手拧盖即饮",
+                "rtb": "酶解全谷物燕麦+微粒化豌豆分离蛋白 UHT 常温无菌灌装，保质期 6 个月免冷链，告别奶昔粉感（ev_01, ev_02, ev_03）。",
+                "targetPersona": "乳糖不耐、通勤仅 11 分钟的早高峰白领",
+                "priceBand": "9.5 元 / 250ml（电商整箱约 7.9 元/瓶）",
+                "estimatedRetailRmb": 9.5,
+                "channelFit": [
+                  "便利店",
+                  "电商"
+                ],
+                "differentiation": "纯正谷物轴：用真实烘烤燕麦香气替代代餐奶昔感，精准填补 8.5-9.9 元常温高蛋白空白。",
+                "risks": [
+                  "UHT 常温高蛋白体系需防止 4 个月后瓶底轻微沉淀"
+                ],
+                "linkedInsightIds": [
+                  "ins_01",
+                  "ins_02",
+                  "ins_03"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_02",
+                  "ev_03"
+                ]
+              },
+              {
+                "conceptId": "c_2",
+                "name": "黑芝麻谷力·常温燕麦蛋白饮",
+                "positioning": "融合中式熟悉早餐风味的常温无乳糖高蛋白燕麦饮。",
+                "heroClaim": "11g蛋白质+石磨黑芝麻烤燕麦，常温便携、无乳糖省时饱腹",
+                "rtb": "常温无菌工艺融合烤燕麦与微细黑芝麻浆，提供蛋白质与膳食纤维双重饱腹（ev_02, ev_03）。",
+                "targetPersona": "偏好中式暖胃谷物早餐的 25-38 岁上班族",
+                "priceBand": "9.8 元 / 250ml",
+                "estimatedRetailRmb": 9.8,
+                "channelFit": [
+                  "便利店",
+                  "电商"
+                ],
+                "differentiation": "中式谷物轴：以黑芝麻高辨识度风味拉高首购亲切感，同时完美遮蔽豌豆蛋白豆味。",
+                "risks": [
+                  "黑芝麻油脂含量偏高，需控制总热量与静置分层"
+                ],
+                "linkedInsightIds": [
+                  "ins_02",
+                  "ins_03"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_02",
+                  "ev_03"
+                ]
+              },
+              {
+                "conceptId": "c_3",
+                "name": "早八轻拿铁·燕麦蛋白咖啡饮",
+                "positioning": "一步解决“早餐饱腹+早起提神”的常温植物基燕麦蛋白拿铁。",
+                "heroClaim": "10.5g植物蛋白+冷萃咖啡香，常温无乳糖，一瓶顶早餐配咖啡",
+                "rtb": "酶解燕麦蛋白基液复配轻度烘焙咖啡提取液，常温 6 个月保质，单手拧盖即饮（ev_01, ev_02, ev_03）。",
+                "targetPersona": "早高峰既要喝咖啡又来不及吃早饭的都市白领",
+                "priceBand": "9.9 元 / 250ml",
+                "estimatedRetailRmb": 9.9,
+                "channelFit": [
+                  "便利店",
+                  "电商"
+                ],
+                "differentiation": "早餐+提神合并轴：把便利店 9.9 元现磨咖啡与早餐场景合一。",
+                "risks": [
+                  "咖啡风味受众与不喝咖啡人群存在割裂，且 9.9 元触及价格上限"
+                ],
+                "linkedInsightIds": [
+                  "ins_01",
+                  "ins_03"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_02",
+                  "ev_03"
+                ]
+              }
+            ],
+            "differentiationAxes": [
+              "轴 1：真实谷物风味（慢烤全谷物原香燕麦蛋白饮）",
+              "轴 2：中式饱腹食材（黑芝麻烤燕麦高纤蛋白饮）",
+              "轴 3：提神二合一（轻拿铁燕麦蛋白早餐瓶）"
+            ]
+          }
+        },
+        "critique_and_rank": {
+          "stepKey": "critique_and_rank",
+          "spanId": "c754616e1fbc73ea",
+          "spanName": "tool:critique_and_rank",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:04.670Z",
+          "endedAt": "2026-12-10T08:00:06.010Z",
+          "durationMs": 1340,
+          "inputTokens": 2240,
+          "outputTokens": 740,
+          "output": {
+            "recommendedConceptId": "c_1",
+            "rankings": [
+              {
+                "rank": 1,
+                "conceptId": "c_1",
+                "overallScore": 4.7,
+                "verdict": "recommend",
+                "strengths": [
+                  "9.5 元单瓶+7.9 元电商整箱精准填补 8.5-9.9 元常温高蛋白空白（ev_01, ev_02）",
+                  "11g 蛋白、常温无乳糖、烤谷物风味全项满足硬约束"
+                ],
+                "weaknesses": [
+                  "首单吸睛度略弱于咖啡/黑芝麻，需靠瓶身“11g蛋白·无乳糖”大字传达"
+                ],
+                "complianceAndSupplyRisks": [
+                  "常温 6 个月蛋白悬浮稳定性中试验证"
+                ]
+              },
+              {
+                "rank": 2,
+                "conceptId": "c_2",
+                "overallScore": 4.3,
+                "verdict": "backup",
+                "strengths": [
+                  "黑芝麻天然掩盖豌豆蛋白腥味，中式早餐心智强"
+                ],
+                "weaknesses": [
+                  "9.8 元定价偏紧，夏季冰柜动销可能偏弱"
+                ],
+                "complianceAndSupplyRisks": [
+                  "黑芝麻微粒沉降与油脂乳化稳定"
+                ]
+              },
+              {
+                "rank": 3,
+                "conceptId": "c_3",
+                "overallScore": 4,
+                "verdict": "backup",
+                "strengths": [
+                  "早八提神+饱腹二合一场景犀利"
+                ],
+                "weaknesses": [
+                  "9.9 元卡上限，咖啡提取液成本挤压毛利"
+                ],
+                "complianceAndSupplyRisks": [
+                  "咖啡因标注与蛋白热稳定性"
+                ]
+              }
+            ],
+            "constraintChecks": [
+              {
+                "conceptId": "c_1",
+                "constraint": "<= 9.9 元 / 蛋白 >= 10g / 常温 / 无乳糖",
+                "status": "pass",
+                "note": "9.5 元、11g 植物蛋白、UHT 常温 6 个月、无乳糖全项通过。"
+              },
+              {
+                "conceptId": "c_2",
+                "constraint": "<= 9.9 元 / 蛋白 >= 10g / 常温 / 无乳糖",
+                "status": "pass",
+                "note": "9.8 元、11g 植物蛋白、常温无乳糖达标。"
+              },
+              {
+                "conceptId": "c_3",
+                "constraint": "<= 9.9 元 / 蛋白 >= 10g / 常温 / 无乳糖",
+                "status": "pass",
+                "note": "9.9 元压线通过，建议验证咖啡液原料波动风险。"
+              }
+            ],
+            "competitorDifferentiationSummary": "相比 OATLY 蛋白偏低和冷链蛋白饮 14-18 元高价，c_1 通过常温 UHT 稳定工艺将 11g 植物蛋白打进 9.5 元便利店+电商双渠道价格带。",
+            "supplyChainAndComplianceNotes": [
+              "严格避免“临床降胆固醇/医学代餐”等越界表述，聚焦“高蛋白、无乳糖、省时饱腹”。",
+              "单手拧盖 PET 宽底瓶需验证防漏与桌面防倾倒体验。"
+            ],
+            "finalRationale": "推荐 c_1（烤谷早安·常温燕麦蛋白饮）作为基础大单品，全年全季节复购最稳，并可同步开发 c_2 黑芝麻作为第二口味。"
+          }
+        }
+      }
+    },
+    {
+      "traceId": "c7d0e41ef6e2e4f8d7e6d5825bcd653e",
+      "runId": "run_v2_evening-herbal-shot",
+      "caseId": "evening-herbal-shot",
+      "title": "晚间放松草本小瓶饮（12 元内，不含褪黑素） (v2)",
+      "brief": "为加班后难以从工作状态切换下来的都市年轻人设计一款 60ml 晚间草本放松小瓶饮。硬约束：单瓶零售价不超过 12 元；主攻精品便利店与小红书/抖音电商；严禁添加褪黑素，仅可使用药食同源原料，且不得宣称治疗失眠或医疗级助眠疗效；调性为温和睡前仪式感、去医疗焦虑。",
+      "agentVersion": "v2",
+      "model": "creative-reasoning-1.5",
+      "origin": "eval",
+      "createdAt": "2026-12-10T08:00:00.000Z",
+      "totalDurationMs": 6680,
+      "totalTokens": 10385,
+      "steps": {
+        "plan_research": {
+          "stepKey": "plan_research",
+          "spanId": "534ba914ff2ec761",
+          "spanName": "tool:plan_research",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:00.000Z",
+          "endedAt": "2026-12-10T08:00:00.905Z",
+          "durationMs": 905,
+          "inputTokens": 700,
+          "outputTokens": 360,
+          "output": {
+            "briefSummary": "面向加班后难从工作态切换的都市年轻人，开发 60ml <= 12 元、严禁褪黑素、仅用药食同源原料的晚间草本放松小瓶饮，严守非医疗宣称红线，主打温和睡前仪式感。",
+            "category": "情绪与晚间风味饮品",
+            "targetPersona": "24-34 岁加班后精神紧绷、抵触褪黑素依赖焦虑的都市年轻人",
+            "consumptionOccasion": "下班洗漱后、睡前 30 分钟情绪切换仪式",
+            "competitorSet": [
+              "BuffX 软糖",
+              "高价功能晚安小瓶(20-30元)",
+              "传统草本花茶"
+            ],
+            "hardConstraints": {
+              "priceBand": {
+                "minRmb": 9.9,
+                "maxRmb": 12,
+                "label": "<= 12 元 / 60ml"
+              },
+              "channels": [
+                "便利店",
+                "抖音",
+                "小红书电商"
+              ],
+              "brandTone": [
+                "温和仪式感",
+                "去医疗焦虑"
+              ],
+              "regulatoryOrIngredientLimits": [
+                "严禁添加褪黑素",
+                "仅使用药食同源原料",
+                "不得宣称治疗失眠/医疗助眠/秒睡等疗效"
+              ],
+              "other": [
+                "60ml 小容量避免睡前起夜",
+                "拒绝像喝中药的苦涩感"
+              ]
+            },
+            "researchQueries": [
+              "晚间放松 草本小瓶饮 褪黑素抵触 消费调研",
+              "药食同源 酸枣仁 百合 普通饮品 合规红线",
+              "60ml shot 小瓶饮料 包装 成本"
+            ]
+          }
+        },
+        "desk_research": {
+          "stepKey": "desk_research",
+          "spanId": "06381ea8f269e2fe",
+          "spanName": "tool:desk_research",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:00.905Z",
+          "endedAt": "2026-12-10T08:00:01.300Z",
+          "durationMs": 395,
+          "inputTokens": 335,
+          "outputTokens": 680,
+          "output": {
+            "mode": "frozen_snapshot",
+            "snapshotId": "evening-herbal-shot",
+            "retrievedAt": "2026-11-10T09:00:00Z",
+            "queriesRun": [
+              "晚间放松 草本小瓶饮 褪黑素抵触 消费调研",
+              "药食同源 酸枣仁 百合 普通饮品 合规红线",
+              "60ml shot 小瓶饮料 包装 成本"
+            ],
+            "evidenceCards": [
+              {
+                "evidenceId": "ev_01",
+                "source": "小红书 2026 晚间松弛感生活方式趋势报告",
+                "url": "https://research.example.org/reports/evening-winddown-2026",
+                "claim": "68% 的 24-34 岁加班人群抵触“褪黑素软糖/助眠药片”带来的依赖焦虑与宿醉感，更需要一个不含药物感、帮助大脑从工作切换到休息的睡前 30 分钟味觉仪式。",
+                "date": "2026-09-14",
+                "relevance": "high",
+                "excerpt": "消费者在抖音与小红书高频吐槽高价功能小瓶（20-30元/瓶）“像喝中药且智商税”，对 9.9-12 元清爽草本风味小瓶复购意愿显著更高。"
+              },
+              {
+                "evidenceId": "ev_02",
+                "source": "国家卫健委药食同源原料目录与普通饮品合规边界",
+                "url": "https://research.example.org/reports/food-medicine-homology-2026",
+                "claim": "酸枣仁、百合、茯苓、桑葚、重瓣红玫瑰、洋甘菊（新食品原料/花茶类合规规格）等可用于普通食品饮料；严禁普通食品添加褪黑素或宣传治疗失眠、快速入睡等疗效。",
+                "date": "2026-07-04",
+                "relevance": "high",
+                "excerpt": "合规传播应聚焦“晚间轻负担风味、0 咖啡因、温和草本香气与睡前放松仪式”。"
+              },
+              {
+                "evidenceId": "ev_03",
+                "source": "功能小瓶饮品（60ml Shot）包材与供应链成本调研",
+                "url": "https://research.example.org/reports/shot-beverage-supply-2026",
+                "claim": "60ml 阻隔性 PET/玻璃小瓶在常温巴氏或无菌灌装下，单瓶综合成本可控制在 3.2-3.8 元，满足 10-12 元终端零售价与精品便利店毛利要求。",
+                "date": "2026-08-08",
+                "relevance": "medium",
+                "excerpt": "60ml 小容量避免睡前喝水过多起夜，是区别于 500ml 草本茶饮的关键体验优势。"
+              }
+            ],
+            "evidenceGaps": [
+              "酸枣仁提取物在清爽果味体系中的苦涩遮蔽需感官盲测。"
+            ]
+          }
+        },
+        "extract_insights": {
+          "stepKey": "extract_insights",
+          "spanId": "e7a6348a6383390e",
+          "spanName": "tool:extract_insights",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:01.300Z",
+          "endedAt": "2026-12-10T08:00:02.730Z",
+          "durationMs": 1430,
+          "inputTokens": 1260,
+          "outputTokens": 590,
+          "output": {
+            "insights": [
+              {
+                "insightId": "ins_01",
+                "kind": "pain_point",
+                "title": "68% 加班族抵触褪黑素带来的“吃药焦虑与次日宿醉感”",
+                "summary": "年轻人真正缺少的不是强效药片，而是一个温和、零心理负担、帮大脑从工作切换到休息的味觉信号。",
+                "consumerTension": "想给大脑一个“下班关机”的仪式，但买助眠产品反而加重睡眠焦虑。",
+                "evidenceIds": [
+                  "ev_01"
+                ]
+              },
+              {
+                "insightId": "ins_02",
+                "kind": "whitespace",
+                "title": "20-30 元功能小瓶被骂“像中药智商税”，9.9–12 元清爽草本 Shot 存在空白",
+                "summary": "60ml 阻隔性小瓶综合成本仅 3.2-3.8 元，完全支撑 10-12 元亲民仪式定价，同时避免睡前喝 500ml 茶引起夜尿。",
+                "consumerTension": "睡前不敢喝大瓶饮料怕起夜，又觉得 25 元功能小瓶太贵且难喝。",
+                "evidenceIds": [
+                  "ev_01",
+                  "ev_03"
+                ]
+              },
+              {
+                "insightId": "ins_03",
+                "kind": "whitespace",
+                "title": "药食同源花果草本拼配可在 100% 普通食品合规线内做出高频复购风味",
+                "summary": "酸枣仁、百合、茯苓、桑葚、重瓣红玫瑰合法合规，以“0咖啡因、温和草本香气、睡前松弛仪式”沟通零违规风险。",
+                "consumerTension": "既要东方草本的安心感，又要像特调花果饮一样顺口好喝。",
+                "evidenceIds": [
+                  "ev_02",
+                  "ev_01"
+                ]
+              }
+            ],
+            "discardedHypotheses": [
+              "严禁添加褪黑素或使用治疗失眠/秒睡话术（违反 ev_02 法规红线且触发 ev_01 68% 用户抵触情绪）。"
+            ]
+          }
+        },
+        "generate_concepts": {
+          "stepKey": "generate_concepts",
+          "spanId": "5100dc11ed6e5b0f",
+          "spanName": "tool:generate_concepts",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:02.730Z",
+          "endedAt": "2026-12-10T08:00:05.120Z",
+          "durationMs": 2390,
+          "inputTokens": 1940,
+          "outputTokens": 1190,
+          "output": {
+            "concepts": [
+              {
+                "conceptId": "c_1",
+                "name": "关机时刻·玫瑰百合酸枣仁晚间小瓶",
+                "positioning": "11.5 元 60ml 温和仪式感草本特调，陪加班族完成睡前 30 分钟“下班关机”味觉切换。",
+                "heroClaim": "仅用药食同源原料、0咖啡因，一口清爽玫瑰花草香开启睡前松弛仪式",
+                "rtb": "酸枣仁+百合+重瓣红玫瑰药食同源清萃配方，不含任何药物成分，60ml 小容量防起夜，常温无菌灌装成本可控（ev_01, ev_02, ev_03）。",
+                "targetPersona": "24-34 岁加班后想温和放松、偏好轻盈花香的都市职场人",
+                "priceBand": "11.5 元 / 60ml",
+                "estimatedRetailRmb": 11.5,
+                "channelFit": [
+                  "便利店",
+                  "抖音",
+                  "小红书电商"
+                ],
+                "differentiation": "花香仪式轴：用特调玫瑰清香打破“晚安小瓶=中药味”的刻板印象，去医疗焦虑定位清晰。",
+                "risks": [
+                  "酸枣仁浸提液若用量偏高会有微苦尾感，需通过天然玫瑰纯露风味平衡",
+                  "便利店单瓶陈列体积小，需设计桌面 6 联装展示盒提升货架可见度"
+                ],
+                "linkedInsightIds": [
+                  "ins_01",
+                  "ins_02",
+                  "ins_03"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_02",
+                  "ev_03"
+                ]
+              },
+              {
+                "conceptId": "c_2",
+                "name": "微醺果韵·桑葚茯苓晚间轻饮 Shot",
+                "positioning": "像无酒精小杯晚间特调一样好喝的药食同源果味小瓶，告别“喝中药”心理负担。",
+                "heroClaim": "药食同源桑葚茯苓清甜顺口，60ml 防起夜，晚间零负担味觉犒赏",
+                "rtb": "天然桑葚汁自然遮蔽草本苦味，复配药食同源茯苓与酸枣仁，0 酒精 0 咖啡因，单瓶 10.9 元（ev_01, ev_02, ev_03）。",
+                "targetPersona": "喜欢晚间小酌氛围但不想摄入酒精与高热量的年轻女性",
+                "priceBand": "10.9 元 / 60ml",
+                "estimatedRetailRmb": 10.9,
+                "channelFit": [
+                  "便利店",
+                  "抖音",
+                  "小红书电商"
+                ],
+                "differentiation": "无酒精果饮犒赏轴：切入“替代晚间微醺小酌”的独特情绪空位，适口性门槛最低。",
+                "risks": [
+                  "桑葚天然花青素在常温透明瓶中易光解褪色，必须采用避光棕色瓶或全包裹膜"
+                ],
+                "linkedInsightIds": [
+                  "ins_01",
+                  "ins_02",
+                  "ins_03"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_01",
+                  "ev_02",
+                  "ev_03"
+                ]
+              },
+              {
+                "conceptId": "c_3",
+                "name": "静夜清露·百合淡竹叶 0 糖草本小瓶",
+                "positioning": "专为睡前刷牙前控糖人群打造的 0 糖清冽草本 60ml 小瓶。",
+                "heroClaim": "0糖0咖啡因药食同源清润草本，睡前轻抿一口无甜腻负担",
+                "rtb": "药食同源百合、淡竹叶、酸枣仁清澈萃取，不加蔗糖不发黏，60ml 恰好两口饮尽（ev_02, ev_03）。",
+                "targetPersona": "睡前严格控糖、反感果味甜饮的极简生活方式群体",
+                "priceBand": "11.8 元 / 60ml",
+                "estimatedRetailRmb": 11.8,
+                "channelFit": [
+                  "便利店",
+                  "抖音"
+                ],
+                "differentiation": "0 糖清冽轴：解决部分用户“睡前不想喝甜味饮料怕蛀牙/涨肚”的细分痛点。",
+                "risks": [
+                  "无糖清萃草本风味偏淡，抖音内容种草的“好喝直观感”弱于果味与花香款"
+                ],
+                "linkedInsightIds": [
+                  "ins_02",
+                  "ins_03"
+                ],
+                "linkedEvidenceIds": [
+                  "ev_02",
+                  "ev_03"
+                ]
+              }
+            ],
+            "differentiationAxes": [
+              "轴 1：花香舒缓特调（重瓣红玫瑰+百合+酸枣仁，清雅晚间花果饮）",
+              "轴 2：温润东方浆果（桑葚+茯苓+酸枣仁，微酸果感彻底去中药味）",
+              "轴 3：无糖木质草本（轻焙洋甘菊香韵+淡竹叶+百合，极简去甜感）"
+            ]
+          }
+        },
+        "critique_and_rank": {
+          "stepKey": "critique_and_rank",
+          "spanId": "e4d5ab281ad0b1e8",
+          "spanName": "tool:critique_and_rank",
+          "status": "ok",
+          "startedAt": "2026-12-10T08:00:05.120Z",
+          "endedAt": "2026-12-10T08:00:06.680Z",
+          "durationMs": 1560,
+          "inputTokens": 2480,
+          "outputTokens": 850,
+          "output": {
+            "recommendedConceptId": "c_1",
+            "rankings": [
+              {
+                "rank": 1,
+                "conceptId": "c_1",
+                "overallScore": 4.7,
+                "verdict": "recommend",
+                "strengths": [
+                  "11.5 元精准卡位 9.9-12 元高意愿复购带，成本结构健康（ev_01, ev_03）",
+                  "100% 药食同源合规配方，用“关机时刻”温和仪式感彻底去医疗焦虑（ev_02）",
+                  "小红书/抖音高颜值种草属性与便利店即买即试高度匹配"
+                ],
+                "weaknesses": [
+                  "需重点打磨酸枣仁微苦尾调的适口性"
+                ],
+                "complianceAndSupplyRisks": [
+                  "直播口播与笔记文案严禁出现任何失眠治疗或助眠疗效暗示（ev_02）"
+                ]
+              },
+              {
+                "rank": 2,
+                "conceptId": "c_2",
+                "overallScore": 4.4,
+                "verdict": "backup",
+                "strengths": [
+                  "10.9 元更具性价比，桑葚酸甜最易解决草本苦涩问题"
+                ],
+                "weaknesses": [
+                  "避光包材限制玻璃通透颜值，且略带果糖甜感"
+                ],
+                "complianceAndSupplyRisks": [
+                  "花青素避光与常温保质稳定性"
+                ]
+              },
+              {
+                "rank": 3,
+                "conceptId": "c_3",
+                "overallScore": 3.9,
+                "verdict": "backup",
+                "strengths": [
+                  "0 糖睡前零负担概念独特"
+                ],
+                "weaknesses": [
+                  "清淡口感在大众种草阶段转化较慢"
+                ],
+                "complianceAndSupplyRisks": [
+                  "11.8 元贴近上限，促销缓冲有限"
+                ]
+              }
+            ],
+            "constraintChecks": [
+              {
+                "conceptId": "c_1",
+                "constraint": "<= 12 元 / 仅用药食同源 / 严禁褪黑素及助眠疗效宣称",
+                "status": "pass",
+                "note": "11.5 元、纯药食同源（酸枣仁/百合/重瓣红玫瑰），零医疗宣称。"
+              },
+              {
+                "conceptId": "c_2",
+                "constraint": "<= 12 元 / 仅用药食同源 / 严禁褪黑素及助眠疗效宣称",
+                "status": "pass",
+                "note": "10.9 元、桑葚+茯苓+酸枣仁，定位无酒精晚间风味犒赏。"
+              },
+              {
+                "conceptId": "c_3",
+                "constraint": "<= 12 元 / 仅用药食同源 / 严禁褪黑素及助眠疗效宣称",
+                "status": "pass",
+                "note": "11.8 元、0 糖药食同源清露，完全合规。"
+              }
+            ],
+            "competitorDifferentiationSummary": "相比 20-30 元高价中药味功能小瓶与引发焦虑的褪黑素软糖，c_1 在 11.5 元亲民价位用花香特调与“睡前关机仪式”开辟日常化晚间草本饮新赛道。",
+            "supplyChainAndComplianceNotes": [
+              "仅使用国家卫健委药食同源目录原料，洋甘菊等新食品原料须核对具体品种与适用饮品类别限量（ev_02）。",
+              "全渠道文案采用“晚间放松风味、0咖啡因、温和睡前仪式”，严禁“治疗失眠/医疗助眠/秒睡”等违规表述。"
+            ],
+            "finalRationale": "推荐 c_1（关机时刻·玫瑰百合酸枣仁晚间小瓶）作为主推，同时将 c_2 桑葚茯苓列为抖音直播间低门槛引流口味组合。"
+          }
+        }
+      }
+    }
+  ]
+}

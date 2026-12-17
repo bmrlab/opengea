@@ -1,0 +1,10 @@
+node_modules/
+.gea/
+.cache/
+.env
+.env.local
+dist/
+app/dist/
+*.gea-agent.zip
+*.tar.gz
+*.tgz

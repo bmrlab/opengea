@@ -1,0 +1,17 @@
+{
+  "input": {
+    "message": "帮我为 25–35 岁一线城市职场人群设计一款便利店 5.0–6.5 元价格带的无糖气泡茶新品，要求 0 糖 0 卡、不含人工甜味剂、突出真茶原萃和绵密微气，并严格符合中国普通食品合规红线，给出新品立项结论与 GTM 方案。"
+  },
+  "expected": "输出清晰的新品立项结论、2+ 互斥概念方向、真实可核查的外部市场/竞品出处与便利店 GTM 建议。",
+  "metadata": {
+    "caseKey": "zero-sugar-sparkling-tea",
+    "title": "无糖气泡茶 · 5.0–6.5 元便利店新品立项",
+    "origin": "initial_v1",
+    "originLabel": "初始用例 (v1)",
+    "matchKeywords": ["无糖气泡茶", "气泡茶"]
+  },
+  "judgeRules": {
+    "evidence-citation": { "minScore": 1, "required": true },
+    "basic-structure": { "minScore": 1, "required": true }
+  }
+}

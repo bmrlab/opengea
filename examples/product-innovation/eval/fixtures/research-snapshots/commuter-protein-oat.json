@@ -1,0 +1,35 @@
+{
+  "snapshotId": "commuter-protein-oat",
+  "caseId": "commuter-protein-oat",
+  "capturedAt": "2026-11-10T09:00:00Z",
+  "category": "植物基即饮早餐",
+  "evidenceCards": [
+    {
+      "evidenceId": "ev_01",
+      "source": "第一财经商业数据中心 2026 通勤早餐消费报告",
+      "url": "https://research.example.org/reports/commuter-breakfast-2026",
+      "claim": "早高峰通勤白领平均早餐耗时仅 11 分钟，普通燕麦奶“扛饿不足两小时”、传统牛奶又让 35% 以上乳糖不耐人群早晨腹胀。",
+      "date": "2026-09-12",
+      "relevance": "high",
+      "excerpt": "便利店常温货架 8.5-9.9 元区间的高蛋白植物基饮品存在明显供给空白，现有竞品多为需冷链保存的 14-18 元短保瓶装。"
+    },
+    {
+      "evidenceId": "ev_02",
+      "source": "植物基饮品加工白皮书：UHT 常温高蛋白燕麦稳定体系",
+      "url": "https://research.example.org/reports/uht-oat-protein-2026",
+      "claim": "酶解全谷物燕麦复配豌豆分离蛋白与微粒化技术，可在 250ml 常温利乐/PET 无菌瓶中稳定提供 11–12g 植物蛋白，保质期 6 个月，无需冷链。",
+      "date": "2026-07-30",
+      "relevance": "high",
+      "excerpt": "常温无菌灌装可将单瓶渠道履约成本降低 30% 以上，同时支持电商整箱囤货。"
+    },
+    {
+      "evidenceId": "ev_03",
+      "source": "消费者早餐复购访谈摘要",
+      "url": "https://research.example.org/reports/breakfast-taste-interviews-2026",
+      "claim": "通勤族排斥“健身代餐奶昔味”，更偏好烤燕麦、黑芝麻或淡淡咖啡风味，希望单手拧盖地铁口即饮且瓶身可稳放办公桌。",
+      "date": "2026-08-25",
+      "relevance": "medium",
+      "excerpt": "10g 以上蛋白质叠加膳食纤维带来 3.5 小时以上饱腹体验是核心复购点。"
+    }
+  ]
+}

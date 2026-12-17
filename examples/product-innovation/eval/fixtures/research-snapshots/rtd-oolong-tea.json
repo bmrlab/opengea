@@ -1,0 +1,45 @@
+{
+  "snapshotId": "rtd-oolong-tea",
+  "caseId": "rtd-oolong-tea",
+  "capturedAt": "2026-11-10T09:00:00Z",
+  "category": "即饮茶饮 (RTD Tea)",
+  "notes": "Frozen snapshot from public China RTD tea retail and consumer reports for zero-drift benchmarking.",
+  "evidenceCards": [
+    {
+      "evidenceId": "ev_01",
+      "source": "马上赢 2026 无糖即饮茶便利店价格带追踪",
+      "url": "https://research.example.org/reports/rtd-tea-cvs-pricing-2026",
+      "claim": "便利店无糖即饮茶 500ml 主流复购成交集中在 4.0–5.0 元价格带，单瓶超过 5.5 元后非促销日动销率下降约 42%。",
+      "date": "2026-09-18",
+      "relevance": "high",
+      "excerpt": "2026 Q3 便利店渠道扫描数据显示，东方树叶、三得利乌龙茶稳占 4.5-5.0 元主力区间，6 元以上精品瓶装仅在首发尝鲜期放量。"
+    },
+    {
+      "evidenceId": "ev_02",
+      "source": "小红书 2026 职场午后饮品替换行为调研",
+      "url": "https://research.example.org/reports/afternoon-tea-swap-2026",
+      "claim": "61% 的 25-35 岁写字楼受访者下午想用无糖茶替代奶茶，但抱怨普通乌龙茶“只苦不香、解腻有余而情绪满足不足”。",
+      "date": "2026-08-22",
+      "relevance": "high",
+      "excerpt": "消费者在午餐重油重辣后偏爱炭焙或花香型乌龙，期待前调香气明显但尾段干净无代糖回甜。"
+    },
+    {
+      "evidenceId": "ev_03",
+      "source": "FBIF 食品饮料创新：无糖茶冷萃与香型工艺成本拆解",
+      "url": "https://research.example.org/reports/oolong-aroma-cost-2026",
+      "claim": "采用头道高温锁香拼配轻度焙火工艺，可在不增加冷链成本的前提下将 500ml 出厂原料成本压低至 1.1 元以内，支撑 5 元零售红线。",
+      "date": "2026-07-11",
+      "relevance": "high",
+      "excerpt": "全冷链现泡冷萃瓶装因冷链与短保损耗，终端零售价通常需定在 7-9 元，难以进入日常便利店高频复购带。"
+    },
+    {
+      "evidenceId": "ev_04",
+      "source": "中国预包装食品标签与普通食品宣称合规指引",
+      "url": "https://research.example.org/reports/food-claim-compliance-2026",
+      "claim": "普通无糖茶饮料不得使用降脂、减肥、促代谢等明示或暗示保健功能用语，但可使用清爽解腻、零糖零卡、茶香回甘等感官与营养成分表客观描述。",
+      "date": "2026-06-05",
+      "relevance": "medium",
+      "excerpt": "市场监管抽查中，以“燃脂茶/代谢茶”做主视觉宣传的普通饮料多次被责令下架整改。"
+    }
+  ]
+}

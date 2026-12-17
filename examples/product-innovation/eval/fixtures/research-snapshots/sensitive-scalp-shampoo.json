@@ -1,0 +1,44 @@
+{
+  "snapshotId": "sensitive-scalp-shampoo",
+  "caseId": "sensitive-scalp-shampoo",
+  "capturedAt": "2026-11-10T09:00:00Z",
+  "category": "个人洗护 (Hair & Scalp Care)",
+  "evidenceCards": [
+    {
+      "evidenceId": "ev_01",
+      "source": "天猫美妆洗护 2026 头皮护理细分人群白皮书",
+      "url": "https://research.example.org/reports/tmall-scalp-care-2026",
+      "claim": "“外油内敏”（发根下午扁塌出油、同时头皮泛红刺痒）人群年增速达 38%，但现有强控油洗发水普遍含强清洁表活导致越洗越痒，氨基酸温和款又被吐槽“洗不干净、半天塌”。",
+      "date": "2026-09-10",
+      "relevance": "high",
+      "excerpt": "22-35 岁熬夜职场女性对 59-79 元/300ml 的科研型头皮洗发水接受度最高，屈臣氏线下试用更关注起泡绵密度与洗后蓬松感。"
+    },
+    {
+      "evidenceId": "ev_02",
+      "source": "聚美丽 2026 化妆品配方师圆桌：无硫酸盐控油蓬松方案",
+      "url": "https://research.example.org/reports/sulfate-free-sebum-control-2026",
+      "claim": "APG 葡糖苷复配酰基羟乙基磺酸钠与 PCA 锌、益生元菊粉，可在不含 SLS/SLES 与硅油的情况下兼顾 48 小时蓬松与头皮屏障舒缓。",
+      "date": "2026-08-03",
+      "relevance": "high",
+      "excerpt": "配方体系需注意无硅油后的湿梳顺滑度，常用阳离子瓜尔胶或轻质植物角鲨烷改善发尾干涩。"
+    },
+    {
+      "evidenceId": "ev_03",
+      "source": "国家药监局《化妆品分类规则和分类目录》宣称边界解读",
+      "url": "https://research.example.org/reports/nmpa-shampoo-claims-2026",
+      "claim": "普通备案洗发水可宣称清洁、控油、舒缓头皮、蓬松、改善头皮微生态平衡，但严禁出现防脱、育发、生发、减少掉发等特殊化妆品功效宣称。",
+      "date": "2026-06-21",
+      "relevance": "high",
+      "excerpt": "电商详情页与直播口播中隐喻“洗完地漏头发变少”同样存在高合规处罚风险。"
+    },
+    {
+      "evidenceId": "ev_04",
+      "source": "屈臣氏 2026 线下洗护货架动销调研",
+      "url": "https://research.example.org/reports/watsons-haircare-shelf-2026",
+      "claim": "消费者在屈臣氏货架平均停留 18 秒，透明刻度瓶身与明确标注表活/益生元添加浓度的成分表能显著提升首单转化。",
+      "date": "2026-07-15",
+      "relevance": "medium",
+      "excerpt": "带微米起泡泵或尖嘴涂抹头的包装在油敏头皮细分品类中复购率高出普通压泵 22%。"
+    }
+  ]
+}
