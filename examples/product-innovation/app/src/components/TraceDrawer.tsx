@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { PromptVersion } from "../../../instructions.ts";
+import type { LiveAddedBenchmarkEntry } from "../../../lib/benchmark-evolution.ts";
 import type { RunUsageRecord } from "../../../lib/run-usage.ts";
 import {
   buildStructuredAnnotationBodies,
@@ -22,6 +23,7 @@ import {
   buildGeaTraceDeepLink,
   deleteTraceAnnotation,
   getAnnotationContext,
+  getBenchmarkEvolution,
   getFullTrace,
   getRun,
   getRunUsage,
@@ -354,6 +356,7 @@ interface TraceDrawerProps {
   onClose: () => void;
   onTraceResolved?: (runId: string, traceId: string, parsedTrace?: ParsedTrace) => void;
   onAnnotationsChange?: (traceId: string, items: GeaAnnotationItem[]) => void;
+  liveAddedBenchmarks?: LiveAddedBenchmarkEntry[];
   onBenchmarkAdded?: () => void;
   onOpenBenchmark?: () => void;
 }
@@ -375,6 +378,7 @@ export function TraceDrawer({
   onClose,
   onTraceResolved,
   onAnnotationsChange,
+  liveAddedBenchmarks,
   onBenchmarkAdded,
   onOpenBenchmark,
 }: TraceDrawerProps) {
@@ -407,7 +411,12 @@ export function TraceDrawer({
   const [deletingKey, setDeletingKey] = useState<string | null>(null);
   const [annError, setAnnError] = useState<string | null>(null);
   const [benchmarkBusy, setBenchmarkBusy] = useState(false);
-  const [benchmarkAddedId, setBenchmarkAddedId] = useState<string | null>(null);
+  const [localAddedByTarget, setLocalAddedByTarget] = useState<
+    Record<string, string>
+  >({});
+  const [fetchedLiveBenchmarks, setFetchedLiveBenchmarks] = useState<
+    LiveAddedBenchmarkEntry[]
+  >([]);
 
   // Keep unstable callback/object props in refs so useEffect NEVER re-fires on parent re-renders
   const initialTraceIdRef = useRef(initialTraceId ?? null);
@@ -455,7 +464,6 @@ export function TraceDrawer({
       setLocalAnnotations([]);
       setSelectedSpanId(focusedSpanId ?? null);
       setEditingTarget(null);
-      setBenchmarkAddedId(null);
       setMetadataExpanded(false);
     } else {
       // Background/manual refresh: keep existing trace & spans mounted (zero flicker!)
@@ -595,6 +603,45 @@ export function TraceDrawer({
     }
   };
 
+  // Hydrate existing user-added benchmark cases when drawer mounts before BenchmarkView is opened
+  useEffect(() => {
+    if (liveAddedBenchmarks !== undefined) return;
+    let cancelled = false;
+    void getBenchmarkEvolution().then((payload) => {
+      if (!cancelled && payload?.liveAddedCases) {
+        setFetchedLiveBenchmarks(payload.liveAddedCases);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [liveAddedBenchmarks]);
+
+  const effectiveLiveBenchmarks = liveAddedBenchmarks ?? fetchedLiveBenchmarks;
+  const currentBenchmarkTargetKey = `${activeVersion}:${runId}:${traceId ?? ""}:${selectedSpan?.spanId ?? ""}`;
+  const benchmarkAddedId = useMemo(() => {
+    if (localAddedByTarget[currentBenchmarkTargetKey]) {
+      return localAddedByTarget[currentBenchmarkTargetKey]!;
+    }
+    const currentSpanId = selectedSpan?.spanId ?? null;
+    const match = effectiveLiveBenchmarks.find((entry) => {
+      if (entry.agentVersion !== activeVersion) return false;
+      if ((entry.spanId ?? null) !== currentSpanId) return false;
+      const sameTrace = Boolean(traceId) && entry.traceId === traceId;
+      const sameRun = Boolean(runId) && entry.runId === runId;
+      return sameTrace || sameRun;
+    });
+    return match?.id ?? null;
+  }, [
+    localAddedByTarget,
+    currentBenchmarkTargetKey,
+    effectiveLiveBenchmarks,
+    activeVersion,
+    selectedSpan?.spanId,
+    traceId,
+    runId,
+  ]);
+
   const handleAddToBenchmark = async () => {
     if (benchmarkBusy) return;
     setBenchmarkBusy(true);
@@ -620,7 +667,10 @@ export function TraceDrawer({
           assistantReplyText ??
           "",
       });
-      setBenchmarkAddedId(res.entry.id);
+      setLocalAddedByTarget((prev) => ({
+        ...prev,
+        [currentBenchmarkTargetKey]: res.entry.id,
+      }));
       onBenchmarkAdded?.();
     } catch (err) {
       setAnnError(err instanceof Error ? err.message : String(err));

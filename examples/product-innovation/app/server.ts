@@ -1959,27 +1959,21 @@ export function createStudioServer(
     const activeUserId =
       activeSession?.user?.sub || activeSession?.user?.email || null;
 
-    // Only expose user-added live benchmark cases when authenticated & scoped to active user/workspace
+    // Only expose user-added live benchmark cases when authenticated & strictly scoped to active user + workspace
     let liveAddedCases: LiveAddedBenchmarkEntry[] = [];
-    if (activeSession) {
+    if (activeSession && activeUserId && activeWorkspace) {
       try {
         const raw = await readFile(config.benchmarkCachePath, "utf8");
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
           liveAddedCases = (parsed as LiveAddedBenchmarkEntry[]).filter(
-            (entry) => {
-              if (
-                entry.workspace &&
-                activeWorkspace &&
-                entry.workspace !== activeWorkspace
-              ) {
-                return false;
-              }
-              if (entry.userId && activeUserId && entry.userId !== activeUserId) {
-                return false;
-              }
-              return true;
-            },
+            (entry) =>
+              typeof entry.userId === "string" &&
+              entry.userId.length > 0 &&
+              typeof entry.workspace === "string" &&
+              entry.workspace.length > 0 &&
+              entry.userId === activeUserId &&
+              entry.workspace === activeWorkspace,
           );
         }
       } catch {
@@ -2317,12 +2311,34 @@ export function createStudioServer(
       return;
     }
 
-    const entry = {
+    const activeWorkspace = activeSession.workspace || config.workspace || null;
+    const activeUserId =
+      activeSession.user?.sub || activeSession.user?.email || null;
+    if (!activeUserId || !activeWorkspace) {
+      sendJson(res, 400, {
+        error: {
+          code: "MISSING_SCOPE",
+          message: "Signed-in user identity and workspace are required to save benchmark cases.",
+        },
+      });
+      return;
+    }
+
+    const spanId =
+      typeof body.spanId === "string" && body.spanId.trim()
+        ? body.spanId.trim()
+        : null;
+    const agentVersion =
+      typeof body.agentVersion === "string" && body.agentVersion.trim()
+        ? body.agentVersion.trim()
+        : "v3";
+
+    const entry: LiveAddedBenchmarkEntry = {
       id: `bm_${randomBytes(6).toString("hex")}`,
       traceId: traceId || null,
       runId: runId || null,
-      spanId: typeof body.spanId === "string" && body.spanId ? body.spanId : null,
-      agentVersion: typeof body.agentVersion === "string" ? body.agentVersion : "v3",
+      spanId,
+      agentVersion,
       title:
         typeof body.title === "string" && body.title.trim()
           ? body.title.trim()
@@ -2330,24 +2346,42 @@ export function createStudioServer(
       input: typeof body.input === "string" ? body.input : "",
       output: typeof body.output === "string" ? body.output : "",
       addedAt: new Date().toISOString(),
-      workspace: activeSession.workspace || config.workspace || null,
-      userId: activeSession.user?.sub || activeSession.user?.email || null,
+      workspace: activeWorkspace,
+      userId: activeUserId,
     };
 
+    let matchedExisting: LiveAddedBenchmarkEntry | null = null;
     try {
       await mkdir(dirname(config.benchmarkCachePath), { recursive: true });
-      let existing: unknown[] = [];
+      let existing: LiveAddedBenchmarkEntry[] = [];
       try {
         const content = await readFile(config.benchmarkCachePath, "utf8");
         const parsed = JSON.parse(content);
-        if (Array.isArray(parsed)) existing = parsed;
+        if (Array.isArray(parsed)) {
+          existing = parsed as LiveAddedBenchmarkEntry[];
+        }
       } catch {
         // File does not exist yet
       }
-      existing.unshift(entry);
-      const tmp = `${config.benchmarkCachePath}.${process.pid}.tmp`;
-      await writeFile(tmp, JSON.stringify(existing.slice(0, 200), null, 2), "utf8");
-      await rename(tmp, config.benchmarkCachePath);
+
+      matchedExisting =
+        existing.find((item) => {
+          if (item.userId !== activeUserId || item.workspace !== activeWorkspace) {
+            return false;
+          }
+          if (item.agentVersion !== agentVersion) return false;
+          if ((item.spanId ?? null) !== spanId) return false;
+          const sameTrace = Boolean(traceId) && item.traceId === traceId;
+          const sameRun = Boolean(runId) && item.runId === runId;
+          return sameTrace || sameRun;
+        }) ?? null;
+
+      if (!matchedExisting) {
+        existing.unshift(entry);
+        const tmp = `${config.benchmarkCachePath}.${process.pid}.tmp`;
+        await writeFile(tmp, JSON.stringify(existing.slice(0, 200), null, 2), "utf8");
+        await rename(tmp, config.benchmarkCachePath);
+      }
     } catch (error) {
       sendJson(res, 500, {
         error: {
@@ -2358,8 +2392,19 @@ export function createStudioServer(
       return;
     }
 
+    if (matchedExisting) {
+      sendJson(res, 200, {
+        added: false,
+        alreadyExists: true,
+        entry: matchedExisting,
+        datasetPath: ".cache/benchmark-cases.json",
+      });
+      return;
+    }
+
     sendJson(res, 201, {
       added: true,
+      alreadyExists: false,
       entry,
       datasetPath: ".cache/benchmark-cases.json",
     });

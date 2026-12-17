@@ -63,11 +63,20 @@ function formatBackendPillLabel(sess: AuthSessionInfo): string {
   }
 }
 
+interface PendingPrefill {
+  id: number;
+  version: PromptVersion;
+  prompt: string;
+}
+
 interface VersionStudioProps {
   version: PromptVersion;
   caseQuery: string | null;
   runIdQuery: string | null;
   sessionIdQuery: string | null;
+  pendingPrefill: PendingPrefill | null;
+  onConsumePendingPrefill: (id: number) => void;
+  onSchedulePrefill: (targetVersion: PromptVersion, prompt: string) => void;
   onNavigate: (to: string) => void;
 }
 
@@ -76,6 +85,9 @@ function VersionStudio({
   caseQuery,
   runIdQuery,
   sessionIdQuery,
+  pendingPrefill,
+  onConsumePendingPrefill,
+  onSchedulePrefill,
   onNavigate,
 }: VersionStudioProps) {
   const [authSession, setAuthSession] = useState<AuthSessionInfo | null>(null);
@@ -127,6 +139,15 @@ function VersionStudio({
   tracesByRunIdRef.current = tracesByRunId;
 
   const badge = VERSION_BADGES[version];
+
+  // Consume any cross-version Benchmark prefill scheduled before remounting into this version
+  useEffect(() => {
+    if (pendingPrefill) {
+      setPrefillPrompt({ id: pendingPrefill.id, text: pendingPrefill.prompt });
+      setActiveView("chat");
+      onConsumePendingPrefill(pendingPrefill.id);
+    }
+  }, [pendingPrefill, onConsumePendingPrefill]);
 
   // Capture any OAuth callback error params on mount and clean the URL
   useEffect(() => {
@@ -1145,9 +1166,12 @@ function VersionStudio({
               onNavigate(`/${targetVersion}?${qs.toString()}`);
             }}
             onRunCaseInChat={(targetVersion, brief) => {
-              setPrefillPrompt({ id: Date.now(), text: brief });
-              setActiveView("chat");
-              if (targetVersion !== version) {
+              if (targetVersion === version) {
+                setPrefillPrompt({ id: Date.now(), text: brief });
+                setActiveView("chat");
+              } else {
+                onSchedulePrefill(targetVersion, brief);
+                setActiveView("chat");
                 onNavigate(`/${targetVersion}`);
               }
             }}
@@ -1213,6 +1237,8 @@ function VersionStudio({
                 }}
                 onTraceResolved={handleTraceResolved}
                 onAnnotationsChange={handleAnnotationsChange}
+                liveAddedBenchmarks={benchmarkData?.liveAddedCases}
+                onBenchmarkAdded={() => void refreshBenchmarks()}
                 onOpenBenchmark={openBenchmarkView}
               />
             </>
@@ -1227,6 +1253,9 @@ function VersionStudio({
 export function App() {
   const [route, setRoute] = useState<AppRoute>(() =>
     parseAppRoute(window.location.pathname, window.location.search),
+  );
+  const [pendingPrefill, setPendingPrefill] = useState<PendingPrefill | null>(
+    null,
   );
 
   useEffect(() => {
@@ -1251,6 +1280,22 @@ export function App() {
     setRoute(parseAppRoute(url.pathname, url.search));
   }, []);
 
+  const handleSchedulePrefill = useCallback(
+    (targetVersion: PromptVersion, prompt: string) => {
+      setPendingPrefill({ id: Date.now(), version: targetVersion, prompt });
+    },
+    [],
+  );
+
+  const handleConsumePendingPrefill = useCallback((id: number) => {
+    setPendingPrefill((prev) => (prev && prev.id === id ? null : prev));
+  }, []);
+
+  const activePendingPrefill =
+    pendingPrefill && pendingPrefill.version === route.version
+      ? pendingPrefill
+      : null;
+
   return (
     <VersionStudio
       key={`${route.version}-${route.caseQuery ?? ""}-${route.sessionIdQuery ?? ""}-${route.runIdQuery ?? ""}`}
@@ -1258,6 +1303,9 @@ export function App() {
       caseQuery={route.caseQuery}
       runIdQuery={route.runIdQuery}
       sessionIdQuery={route.sessionIdQuery}
+      pendingPrefill={activePendingPrefill}
+      onConsumePendingPrefill={handleConsumePendingPrefill}
+      onSchedulePrefill={handleSchedulePrefill}
       onNavigate={navigate}
     />
   );

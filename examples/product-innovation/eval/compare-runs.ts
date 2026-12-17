@@ -15,6 +15,7 @@ export function compareBenchmarkRuns(
 ): RunComparisonReport {
   const candidateByCase = new Map(candidate.cases.map((c) => [c.caseId, c]));
   const cases: RunComparisonReport["cases"] = [];
+  const seenBaselineIds = new Set<string>();
 
   let improvedCount = 0;
   let regressedCount = 0;
@@ -22,6 +23,8 @@ export function compareBenchmarkRuns(
   let bothFailedCount = 0;
 
   for (const baseCase of baseline.cases) {
+    if (seenBaselineIds.has(baseCase.caseId)) continue;
+    seenBaselineIds.add(baseCase.caseId);
     const candCase = candidateByCase.get(baseCase.caseId);
     if (!candCase) continue;
 
@@ -70,13 +73,19 @@ export function compareBenchmarkRuns(
     };
   });
 
-  const baselineCaseIds = new Set(baseline.cases.map((c) => c.caseId));
-  const candidateCaseIds = new Set(candidate.cases.map((c) => c.caseId));
+  const baselineIds = baseline.cases.map((c) => c.caseId);
+  const candidateIds = candidate.cases.map((c) => c.caseId);
+  const baselineCaseIds = new Set(baselineIds);
+  const candidateCaseIds = new Set(candidateIds);
+  const hasDuplicateCaseIds =
+    baselineCaseIds.size !== baselineIds.length ||
+    candidateCaseIds.size !== candidateIds.length;
   const hasOverlap = cases.length > 0;
-  const caseSetsMatch =
-    baseline.cases.length > 0 &&
+  const exactSetMatch =
+    baselineCaseIds.size > 0 &&
     baselineCaseIds.size === candidateCaseIds.size &&
-    cases.length === baselineCaseIds.size;
+    [...baselineCaseIds].every((id) => candidateCaseIds.has(id));
+  const caseSetsMatch = !hasDuplicateCaseIds && exactSetMatch;
 
   const overlapBaselinePassRate = hasOverlap
     ? Number(

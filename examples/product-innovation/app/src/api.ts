@@ -363,8 +363,18 @@ export async function addTraceToBenchmark(payload: {
   title?: string;
   input?: string;
   output?: string;
-}): Promise<{ added: boolean; datasetPath: string; entry: { id: string } }> {
-  return fetchJson<{ added: boolean; datasetPath: string; entry: { id: string } }>(
+}): Promise<{
+  added: boolean;
+  alreadyExists?: boolean;
+  datasetPath: string;
+  entry: { id: string };
+}> {
+  return fetchJson<{
+    added: boolean;
+    alreadyExists?: boolean;
+    datasetPath: string;
+    entry: { id: string };
+  }>(
     "/api/benchmark/add",
     {
       method: "POST",

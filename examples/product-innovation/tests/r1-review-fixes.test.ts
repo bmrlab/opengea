@@ -1,10 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { promisify } from "node:util";
 import type { AddressInfo } from "node:net";
-import { createStudioServer, EXAMPLE_DIR } from "../app/server.ts";
+import {
+  createStudioServer,
+  EXAMPLE_DIR,
+  GEA_OAUTH_SCOPE_STRING,
+} from "../app/server.ts";
+
+const execFileAsync = promisify(execFile);
 import { compareBenchmarkRuns } from "../eval/compare-runs.ts";
 import { normalizeGeaAnnotatedTraces } from "../eval/pull-annotations.ts";
 import {
@@ -257,6 +267,94 @@ test("F3: compareBenchmarkRuns fails closed when runs have empty overlap or mism
   assert.equal(matched.summary.totalCases, 1);
   assert.equal(matched.summary.passRateDelta, 1);
   assert.equal(matched.summary.zeroRegressionGatePassed, true);
+
+  // Duplicate caseIds in baseline [a, a, b] vs candidate [a, c] -> must fail closed
+  const dupMismatch = compareBenchmarkRuns(
+    makeRun("v1", ["case-a", "case-a", "case-b"], true),
+    makeRun("v2", ["case-a", "case-c"], true),
+  );
+  assert.equal(dupMismatch.summary.zeroRegressionGatePassed, false);
+
+  // Duplicate caseIds even when unique sets match -> must fail closed
+  const dupSameSet = compareBenchmarkRuns(
+    makeRun("v1", ["case-a", "case-a"], true),
+    makeRun("v2", ["case-a"], true),
+  );
+  assert.equal(dupSameSet.summary.zeroRegressionGatePassed, false);
+});
+
+test("F3 CLI: compare-runs exits non-zero for duplicate/mismatched baseline [a, a, b] vs candidate [a, c]", async () => {
+  const makeRun = (
+    version: "v1" | "v2",
+    caseIds: string[],
+  ): BenchmarkRunReport => ({
+    runId: `run-${version}`,
+    suiteId: "suite",
+    agentVersion: version,
+    rubricVersion: "1.0",
+    judgeMode: "local_rubric",
+    executedAt: "2026-12-17T00:00:00.000Z",
+    summary: {
+      totalCases: caseIds.length,
+      passedCases: caseIds.length,
+      failedCases: 0,
+      passRate: 1,
+      avgWeightedScore: 1,
+      avgDurationMs: 100,
+      avgTotalTokens: 1000,
+      dimensionAverages: {},
+    },
+    cases: caseIds.map((caseId) => ({
+      caseId,
+      title: caseId,
+      traceId: `trace-${caseId}`,
+      agentVersion: version,
+      passed: true,
+      gatingPassed: true,
+      weightedScore: 1,
+      gatingFailures: [],
+      detectedFailureTags: [],
+      recommendedConceptId: "c1",
+      recommendedConceptName: "Concept 1",
+      durationMs: 100,
+      totalTokens: 1000,
+      dimensions: [],
+    })),
+    traces: [],
+  });
+
+  const tmpDir = await mkdtemp(join(tmpdir(), "gea-compare-dup-"));
+  try {
+    const basePath = join(tmpDir, "baseline.json");
+    const candPath = join(tmpDir, "candidate.json");
+    await writeFile(basePath, JSON.stringify(makeRun("v1", ["a", "a", "b"])), "utf8");
+    await writeFile(candPath, JSON.stringify(makeRun("v2", ["a", "c"])), "utf8");
+
+    let exitCode = 0;
+    try {
+      await execFileAsync(
+        process.execPath,
+        [
+          "--experimental-strip-types",
+          resolve(EXAMPLE_DIR, "eval/compare-runs.ts"),
+          "--baseline",
+          basePath,
+          "--candidate",
+          candPath,
+        ],
+        { cwd: EXAMPLE_DIR },
+      );
+    } catch (err) {
+      exitCode = (err as { code?: number }).code ?? 1;
+    }
+    assert.notEqual(
+      exitCode,
+      0,
+      "compare-runs CLI must exit non-zero when baseline [a, a, b] vs candidate [a, c] fails zero-regression gate",
+    );
+  } finally {
+    await rm(tmpDir, { recursive: true, force: true });
+  }
 });
 
 // F4: run-benchmark.ts supports v1/v2/v3 and rejects unknown versions loudly
@@ -351,6 +449,302 @@ test("F9: GET /api/benchmarks serves static benchmarks publicly but hides liveAd
     );
   } finally {
     await new Promise<void>((r) => server.close(() => r()));
+    await rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+// Helper to sign in a mock GEA OAuth user against createStudioServer
+async function startAuthenticatedBenchBff(opts: {
+  userId: string;
+  workspace: string;
+  cachePath: string;
+}) {
+  const clientId = "cid_bench_test";
+  const clientSecret = "csec_bench_test";
+  let expectedChallenge = "";
+
+  const mockGea = createServer((req, res) => {
+    const url = new URL(req.url ?? "/", "http://127.0.0.1");
+    if (url.pathname === "/.well-known/oauth-authorization-server") {
+      const origin = `http://${req.headers.host}`;
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(
+        JSON.stringify({
+          issuer: origin,
+          authorization_endpoint: `${origin}/api/auth/oauth2/authorize`,
+          token_endpoint: `${origin}/api/auth/oauth2/token`,
+          userinfo_endpoint: `${origin}/api/auth/oauth2/userinfo`,
+        }),
+      );
+      return;
+    }
+    if (url.pathname === "/api/auth/oauth2/token") {
+      const chunks: Buffer[] = [];
+      req.on("data", (c) => chunks.push(Buffer.from(c)));
+      req.on("end", () => {
+        const form = new URLSearchParams(Buffer.concat(chunks).toString("utf8"));
+        const derived = createHash("sha256")
+          .update(form.get("code_verifier") ?? "")
+          .digest("base64url");
+        assert.equal(derived, expectedChallenge);
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(
+          JSON.stringify({
+            access_token: "at_bench",
+            refresh_token: "rt_bench",
+            expires_in: 3600,
+            scope: GEA_OAUTH_SCOPE_STRING,
+            workspace: { slug: opts.workspace },
+          }),
+        );
+      });
+      return;
+    }
+    if (url.pathname === "/api/auth/oauth2/userinfo") {
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(JSON.stringify({ sub: opts.userId, name: "Bench Tester" }));
+      return;
+    }
+    if (url.pathname === "/api/v1/agents") {
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(JSON.stringify({ items: [], next_cursor: null }));
+      return;
+    }
+    res.writeHead(404);
+    res.end();
+  });
+
+  await new Promise<void>((r) => mockGea.listen(0, "127.0.0.1", r));
+  const mockBase = `http://127.0.0.1:${(mockGea.address() as AddressInfo).port}`;
+
+  const { server: bff } = createStudioServer({
+    geaBaseUrl: mockBase,
+    agentsApiUrl: mockBase,
+    oauthClientId: clientId,
+    oauthClientSecret: clientSecret,
+    oauthRedirectUri: "http://127.0.0.1:4321/api/auth/callback",
+    workspace: opts.workspace,
+    agentSlug: "product-innovation",
+    agentEnvironment: "preview",
+    benchmarkCachePath: opts.cachePath,
+  });
+  await new Promise<void>((r) => bff.listen(0, "127.0.0.1", r));
+  const bffBase = `http://127.0.0.1:${(bff.address() as AddressInfo).port}`;
+
+  const login = await fetch(`${bffBase}/api/auth/login`, { redirect: "manual" });
+  const authUrl = new URL(login.headers.get("location")!);
+  expectedChallenge = authUrl.searchParams.get("code_challenge")!;
+  const state = authUrl.searchParams.get("state")!;
+  const getSetCookie = (login.headers as Headers & { getSetCookie?: () => string[] })
+    .getSetCookie;
+  const txnCookie = (getSetCookie?.call(login.headers) ?? [])
+    .map((c) => c.split(";")[0])
+    .join("; ");
+  const cb = await fetch(
+    `${bffBase}/api/auth/callback?code=ok&state=${encodeURIComponent(state)}`,
+    { redirect: "manual", headers: { cookie: txnCookie } },
+  );
+  const sessCookie = (
+    (cb.headers as Headers & { getSetCookie?: () => string[] }).getSetCookie?.call(
+      cb.headers,
+    ) ?? []
+  )
+    .map((c) => c.split(";")[0])
+    .filter((p) => p && !p.endsWith("="))
+    .join("; ");
+
+  return {
+    bffBase,
+    sessCookie,
+    close: async () => {
+      await new Promise<void>((r) => bff.close(() => r()));
+      await new Promise<void>((r) => mockGea.close(() => r()));
+    },
+  };
+}
+
+// F9 strict: authenticated GET /api/benchmarks requires explicit (userId, workspace) match
+test("F9 strict: authenticated GET /api/benchmarks excludes ownerless, partial-owner, other-user, and other-workspace entries", async () => {
+  const tmpDir = await mkdtemp(join(tmpdir(), "gea-bm-strict-f9-"));
+  const cachePath = join(tmpDir, "benchmark-cases.json");
+  await writeFile(
+    cachePath,
+    JSON.stringify([
+      {
+        id: "bm_ownerless",
+        traceId: "00000000000000000000000000000001",
+        runId: "run-1",
+        spanId: null,
+        agentVersion: "v3",
+        title: "Ownerless",
+        input: "x",
+        output: "y",
+        addedAt: "2026-12-17T00:00:00.000Z",
+      },
+      {
+        id: "bm_missing_workspace",
+        traceId: "00000000000000000000000000000002",
+        runId: "run-2",
+        spanId: null,
+        agentVersion: "v3",
+        title: "Missing workspace",
+        input: "x",
+        output: "y",
+        addedAt: "2026-12-17T00:00:00.000Z",
+        userId: "user-alpha",
+        workspace: null,
+      },
+      {
+        id: "bm_missing_user",
+        traceId: "00000000000000000000000000000003",
+        runId: "run-3",
+        spanId: null,
+        agentVersion: "v3",
+        title: "Missing user",
+        input: "x",
+        output: "y",
+        addedAt: "2026-12-17T00:00:00.000Z",
+        userId: null,
+        workspace: "ws-alpha",
+      },
+      {
+        id: "bm_other_user",
+        traceId: "00000000000000000000000000000004",
+        runId: "run-4",
+        spanId: null,
+        agentVersion: "v3",
+        title: "Other user",
+        input: "x",
+        output: "y",
+        addedAt: "2026-12-17T00:00:00.000Z",
+        userId: "user-beta",
+        workspace: "ws-alpha",
+      },
+      {
+        id: "bm_other_workspace",
+        traceId: "00000000000000000000000000000005",
+        runId: "run-5",
+        spanId: null,
+        agentVersion: "v3",
+        title: "Other workspace",
+        input: "x",
+        output: "y",
+        addedAt: "2026-12-17T00:00:00.000Z",
+        userId: "user-alpha",
+        workspace: "ws-beta",
+      },
+      {
+        id: "bm_exact_match",
+        traceId: "00000000000000000000000000000006",
+        runId: "run-6",
+        spanId: null,
+        agentVersion: "v3",
+        title: "Exact match",
+        input: "x",
+        output: "y",
+        addedAt: "2026-12-17T00:00:00.000Z",
+        userId: "user-alpha",
+        workspace: "ws-alpha",
+      },
+    ]),
+    "utf8",
+  );
+
+  const env = await startAuthenticatedBenchBff({
+    userId: "user-alpha",
+    workspace: "ws-alpha",
+    cachePath,
+  });
+  try {
+    const res = await fetch(`${env.bffBase}/api/benchmarks`, {
+      headers: { cookie: env.sessCookie },
+    });
+    assert.equal(res.status, 200);
+    const json = (await res.json()) as {
+      liveAddedCases: Array<{ id: string }>;
+    };
+    assert.deepEqual(
+      json.liveAddedCases.map((c) => c.id),
+      ["bm_exact_match"],
+      "Only entries with explicit matching userId AND workspace must be returned",
+    );
+  } finally {
+    await env.close();
+    await rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+// F5: POST /api/benchmark/add is idempotent per (userId, workspace, version, runId/traceId, spanId)
+test("F5: double POST /api/benchmark/add is idempotent and persists only 1 entry", async () => {
+  const tmpDir = await mkdtemp(join(tmpdir(), "gea-bm-idemp-f5-"));
+  const cachePath = join(tmpDir, "benchmark-cases.json");
+  const env = await startAuthenticatedBenchBff({
+    userId: "user-alpha",
+    workspace: "ws-alpha",
+    cachePath,
+  });
+
+  try {
+    const payload = {
+      traceId: "00000000000000000000000000000077",
+      runId: "run-idempotent-1",
+      spanId: "0000000000000077",
+      agentVersion: "v3",
+      title: "V3 · 整轮回复",
+      input: "brief",
+      output: "proposal",
+    };
+
+    const firstRes = await fetch(`${env.bffBase}/api/benchmark/add`, {
+      method: "POST",
+      headers: {
+        cookie: env.sessCookie,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    assert.equal(firstRes.status, 201);
+    const firstJson = (await firstRes.json()) as {
+      added: boolean;
+      alreadyExists: boolean;
+      entry: { id: string };
+    };
+    assert.equal(firstJson.added, true);
+    assert.equal(firstJson.alreadyExists, false);
+
+    const secondRes = await fetch(`${env.bffBase}/api/benchmark/add`, {
+      method: "POST",
+      headers: {
+        cookie: env.sessCookie,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    assert.equal(secondRes.status, 200);
+    const secondJson = (await secondRes.json()) as {
+      added: boolean;
+      alreadyExists: boolean;
+      entry: { id: string };
+    };
+    assert.equal(secondJson.added, false);
+    assert.equal(secondJson.alreadyExists, true);
+    assert.equal(secondJson.entry.id, firstJson.entry.id);
+
+    const persisted = JSON.parse(await readFile(cachePath, "utf8")) as unknown[];
+    assert.equal(persisted.length, 1, "Double POST must persist only 1 entry");
+
+    const listRes = await fetch(`${env.bffBase}/api/benchmarks`, {
+      headers: { cookie: env.sessCookie },
+    });
+    const listJson = (await listRes.json()) as {
+      liveAddedCases: Array<{ id: string }>;
+    };
+    assert.deepEqual(
+      listJson.liveAddedCases.map((c) => c.id),
+      [firstJson.entry.id],
+    );
+  } finally {
+    await env.close();
     await rm(tmpDir, { recursive: true, force: true });
   }
 });
