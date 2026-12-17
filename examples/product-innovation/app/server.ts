@@ -1562,7 +1562,7 @@ export function createStudioServer(
           agent: exact.agent,
         };
       }
-      if (fallbackAgent) {
+      if (ver === "v3" && fallbackAgent) {
         return {
           version: ver,
           expectedSlug,
@@ -1950,22 +1950,42 @@ export function createStudioServer(
   ): Promise<void> {
     const diskVersions = loadDiskBenchmarkVersions(baseDir);
 
-    // Load user-added live benchmark cases from `.cache/benchmark-cases.json`
-    let liveAddedCases: LiveAddedBenchmarkEntry[] = [];
-    try {
-      const raw = await readFile(config.benchmarkCachePath, "utf8");
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        liveAddedCases = parsed as LiveAddedBenchmarkEntry[];
-      }
-    } catch {
-      // No added cases yet
-    }
-
     const existingSession = getSessionFromRequest(req);
     const activeSession = existingSession
       ? await ensureFreshSession(existingSession).catch(() => null)
       : null;
+
+    const activeWorkspace = activeSession?.workspace || config.workspace || null;
+    const activeUserId =
+      activeSession?.user?.sub || activeSession?.user?.email || null;
+
+    // Only expose user-added live benchmark cases when authenticated & scoped to active user/workspace
+    let liveAddedCases: LiveAddedBenchmarkEntry[] = [];
+    if (activeSession) {
+      try {
+        const raw = await readFile(config.benchmarkCachePath, "utf8");
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          liveAddedCases = (parsed as LiveAddedBenchmarkEntry[]).filter(
+            (entry) => {
+              if (
+                entry.workspace &&
+                activeWorkspace &&
+                entry.workspace !== activeWorkspace
+              ) {
+                return false;
+              }
+              if (entry.userId && activeUserId && entry.userId !== activeUserId) {
+                return false;
+              }
+              return true;
+            },
+          );
+        }
+      } catch {
+        // No added cases yet
+      }
+    }
 
     // Fetch real Cloud GEA benchmarks for the bound project (if configured & authenticated)
     const cloudByKey = new Map<
@@ -2010,7 +2030,6 @@ export function createStudioServer(
       }
     }
 
-    const activeWorkspace = activeSession?.workspace || config.workspace || null;
     const browserAppUrl = (activeSession?.browserOrigin || config.appUrl).replace(/\/+$/u, "");
 
     const seenJudges = new Set<string>();
@@ -2269,7 +2288,11 @@ export function createStudioServer(
     req: IncomingMessage,
     res: ServerResponse,
   ): Promise<void> {
-    if (!getSessionFromRequest(req)) {
+    const existingSession = getSessionFromRequest(req);
+    const activeSession = existingSession
+      ? await ensureFreshSession(existingSession).catch(() => null)
+      : null;
+    if (!activeSession) {
       sendJson(res, 401, {
         error: { code: "UNAUTHENTICATED", message: "Sign in with GEA first." },
       });
@@ -2307,6 +2330,8 @@ export function createStudioServer(
       input: typeof body.input === "string" ? body.input : "",
       output: typeof body.output === "string" ? body.output : "",
       addedAt: new Date().toISOString(),
+      workspace: activeSession.workspace || config.workspace || null,
+      userId: activeSession.user?.sub || activeSession.user?.email || null,
     };
 
     try {

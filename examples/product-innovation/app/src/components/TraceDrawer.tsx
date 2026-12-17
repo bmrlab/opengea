@@ -876,8 +876,8 @@ export function TraceDrawer({
             type="button"
             className="btn-dark btn-xs"
             onClick={() => {
-              if (benchmarkAddedId && onOpenBenchmark) {
-                onOpenBenchmark();
+              if (benchmarkAddedId) {
+                onOpenBenchmark?.();
               } else {
                 void handleAddToBenchmark();
               }

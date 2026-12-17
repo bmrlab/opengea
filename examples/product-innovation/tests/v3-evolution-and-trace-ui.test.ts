@@ -428,7 +428,7 @@ test("BFF GET /api/agents/versions resolves v1/v2/v3, GET /api/evolution aggrega
 
 test("local-trace-index resolves real gea-daemon OTLP JSONL traces by run_id and derives clean session titles", async () => {
   const tempRoot = await mkdtemp(join(tmpdir(), "gea-trace-index-"));
-  const traceId = "0f9400652b3477375287a93caadad6d8";
+  const traceId = "00000000000000000000000000000001";
   const traceDir = join(tempRoot, "app-demo", ".gea", "traces", "v1", traceId);
   await mkdir(traceDir, { recursive: true });
 
@@ -442,13 +442,13 @@ test("local-trace-index resolves real gea-daemon OTLP JSONL traces by run_id and
             spans: [
               {
                 traceId,
-                spanId: "9245b56c780ccb1a",
+                spanId: "0000000000000001",
                 name: "invoke_agent ProductInnovationV3",
                 startTimeUnixNano: "1797393774239000000",
                 endTimeUnixNano: "1797393892396000000",
                 attributes: [
-                  { key: "gea.agent.run.id", value: { stringValue: "b75adfd8-6dac-45f2-a265-813c9144e533" } },
-                  { key: "gen_ai.conversation.id", value: { stringValue: "b75adfd8-6dac-45f2-a265-813c9144e533" } },
+                  { key: "gea.agent.run.id", value: { stringValue: "00000000-0000-4000-8000-000000000001" } },
+                  { key: "gen_ai.conversation.id", value: { stringValue: "00000000-0000-4000-8000-000000000001" } },
                   { key: "gen_ai.agent.name", value: { stringValue: "ProductInnovationV3" } },
                 ],
               },
@@ -462,7 +462,7 @@ test("local-trace-index resolves real gea-daemon OTLP JSONL traces by run_id and
   clearLocalTraceIndexCache();
 
   try {
-    const hits = await findLocalTracesByRunId("b75adfd8-6dac-45f2-a265-813c9144e533", [tempRoot]);
+    const hits = await findLocalTracesByRunId("00000000-0000-4000-8000-000000000001", [tempRoot]);
     assert.equal(hits.length, 1);
     assert.equal(hits[0]?.traceId, traceId);
     assert.equal(hits[0]?.spanCount, 1);

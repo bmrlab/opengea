@@ -62,6 +62,8 @@ export interface LiveAddedBenchmarkEntry {
   input: string;
   output: string;
   addedAt: string;
+  workspace?: string | null;
+  userId?: string | null;
 }
 
 export interface BenchmarkEvolutionPayload {
@@ -84,7 +86,7 @@ export const BENCHMARK_JUDGES_CATALOG: readonly BenchmarkJudgeMeta[] = [
   {
     id: "evidence-citation",
     label: "真实来源溯源",
-    introducedIn: "v2",
+    introducedIn: "v1",
     description: "外部行业与竞品论据是否附真实 webSearch/web_fetch URL，未核实信息是否显式标注为假设。",
   },
   {
@@ -129,16 +131,16 @@ const VERSION_STATIC_META: Record<
   v1: {
     cloudKey: "product-innovation-benchmark-v1",
     title: "Benchmark v1 · 基础烟测",
-    subtitle: "1 条初始用例 · 1 项基础结构 Judge",
+    subtitle: "1 条初始用例 · 2 项基础 Judge（基础提案结构 + 真实来源溯源）",
     whyEvolved:
-      "Day-1 仅验证“能不能写出新品方案”，未覆盖引用溯源与普通食品法规红线，因此没能拦住 v1 的空泛套话与合规越界。",
+      "Day-1 验证基础提案结构与真实来源溯源（basic-structure + evidence-citation），尚未覆盖普通食品法规红线与便利店渠道毛利测算。",
   },
   v2: {
     cloudKey: "product-innovation-benchmark-v2",
     title: "Benchmark v2 · 沉淀 v1 标注坏例",
-    subtitle: "2 条回归用例 · 新增「真实溯源 + 合规红线」硬性 Rubric",
+    subtitle: "2 条回归用例 · 新增「普通食品合规红线」硬性 Rubric",
     whyEvolved:
-      "从 v1 真实 Trace 标注通过「+ 加入 Benchmark」沉淀出低糖电解质水坏例，并新增 evidence-citation 与 food-compliance 两条门禁 Judge。",
+      "从 v1 真实 Trace 标注通过「+ 加入 Benchmark」沉淀出低糖电解质水坏例，并新增 food-compliance 门禁 Judge，拦截普通食品违规功效宣称。",
   },
   v3: {
     cloudKey: "product-innovation-benchmark-v3",

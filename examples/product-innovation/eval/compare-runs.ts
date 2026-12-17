@@ -70,6 +70,39 @@ export function compareBenchmarkRuns(
     };
   });
 
+  const baselineCaseIds = new Set(baseline.cases.map((c) => c.caseId));
+  const candidateCaseIds = new Set(candidate.cases.map((c) => c.caseId));
+  const hasOverlap = cases.length > 0;
+  const caseSetsMatch =
+    baseline.cases.length > 0 &&
+    baselineCaseIds.size === candidateCaseIds.size &&
+    cases.length === baselineCaseIds.size;
+
+  const overlapBaselinePassRate = hasOverlap
+    ? Number(
+        (cases.filter((c) => c.baselinePassed).length / cases.length).toFixed(4),
+      )
+    : 0;
+  const overlapCandidatePassRate = hasOverlap
+    ? Number(
+        (cases.filter((c) => c.candidatePassed).length / cases.length).toFixed(4),
+      )
+    : 0;
+  const overlapBaselineAvgScore = hasOverlap
+    ? Number(
+        (
+          cases.reduce((sum, c) => sum + c.baselineScore, 0) / cases.length
+        ).toFixed(4),
+      )
+    : 0;
+  const overlapCandidateAvgScore = hasOverlap
+    ? Number(
+        (
+          cases.reduce((sum, c) => sum + c.candidateScore, 0) / cases.length
+        ).toFixed(4),
+      )
+    : 0;
+
   return {
     baselineRunId: baseline.runId,
     candidateRunId: candidate.runId,
@@ -78,28 +111,27 @@ export function compareBenchmarkRuns(
     comparedAt: new Date().toISOString(),
     summary: {
       totalCases: cases.length,
-      baselinePassRate: baseline.summary.passRate,
-      candidatePassRate: candidate.summary.passRate,
-      passRateDelta: Number(
-        (candidate.summary.passRate - baseline.summary.passRate).toFixed(4),
-      ),
-      baselineAvgScore: baseline.summary.avgWeightedScore,
-      candidateAvgScore: candidate.summary.avgWeightedScore,
-      scoreDelta: Number(
-        (
-          candidate.summary.avgWeightedScore -
-          baseline.summary.avgWeightedScore
-        ).toFixed(4),
-      ),
-      avgLatencyDeltaMs:
-        candidate.summary.avgDurationMs - baseline.summary.avgDurationMs,
-      avgTokenDelta:
-        candidate.summary.avgTotalTokens - baseline.summary.avgTotalTokens,
+      baselinePassRate: overlapBaselinePassRate,
+      candidatePassRate: overlapCandidatePassRate,
+      passRateDelta: hasOverlap
+        ? Number((overlapCandidatePassRate - overlapBaselinePassRate).toFixed(4))
+        : 0,
+      baselineAvgScore: overlapBaselineAvgScore,
+      candidateAvgScore: overlapCandidateAvgScore,
+      scoreDelta: hasOverlap
+        ? Number((overlapCandidateAvgScore - overlapBaselineAvgScore).toFixed(4))
+        : 0,
+      avgLatencyDeltaMs: hasOverlap
+        ? candidate.summary.avgDurationMs - baseline.summary.avgDurationMs
+        : 0,
+      avgTokenDelta: hasOverlap
+        ? candidate.summary.avgTotalTokens - baseline.summary.avgTotalTokens
+        : 0,
       improvedCount,
       regressedCount,
       bothPassedCount,
       bothFailedCount,
-      zeroRegressionGatePassed: regressedCount === 0,
+      zeroRegressionGatePassed: hasOverlap && caseSetsMatch && regressedCount === 0,
     },
     dimensionDeltas,
     cases,

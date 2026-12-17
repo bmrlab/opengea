@@ -71,11 +71,14 @@ export async function runRsiIteration(options: {
   const outDir = options.outDir ?? resolve(baseDir, "eval/runs/rsi");
   await mkdir(outDir, { recursive: true });
 
-  // 1. Pull annotations & cluster failure modes
+  const generatedRubricPath = resolve(outDir, "rubric.json");
+
+  // 1. Pull annotations & cluster failure modes (writes generated rubric under gitignored outDir)
   const pulled = await pullAndClusterAnnotations({
     source: options.source ?? "local",
     annotationsPath: options.annotationsPath,
     rubricPath: options.rubricPath,
+    rubricOutPath: generatedRubricPath,
     updateRubricFile: true,
     baseDir,
   });
@@ -84,7 +87,7 @@ export async function runRsiIteration(options: {
   const calibration = await runJudgeCalibration({
     baseDir,
     annotationsPath: options.annotationsPath,
-    rubricPath: options.rubricPath,
+    rubricPath: generatedRubricPath,
   });
 
   // 3. Promote bad-case annotations into the regression benchmark suite snapshot
@@ -134,14 +137,14 @@ export async function runRsiIteration(options: {
   const baselineRun = await executeBenchmarkRun({
     version: "v1",
     benchmarkPath: promotedBenchmarkPath,
-    rubricPath: options.rubricPath,
+    rubricPath: generatedRubricPath,
     outputPath: resolve(outDir, "v1-baseline.json"),
     baseDir,
   });
   const candidateRun = await executeBenchmarkRun({
     version: "v2",
     benchmarkPath: promotedBenchmarkPath,
-    rubricPath: options.rubricPath,
+    rubricPath: generatedRubricPath,
     outputPath: resolve(outDir, "v2-candidate.json"),
     baseDir,
   });
@@ -181,7 +184,18 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
-  const report = await runRsiIteration();
+  let source: "auto" | "local" | "gea" = "local";
+  let rubricPath: string | undefined;
+  const argv = process.argv.slice(2);
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--source" && argv[i + 1]) {
+      const next = argv[++i];
+      if (next === "local" || next === "gea" || next === "auto") source = next;
+    } else if (argv[i] === "--rubric" && argv[i + 1]) {
+      rubricPath = resolve(argv[++i]);
+    }
+  }
+  const report = await runRsiIteration({ source, rubricPath });
   console.log("\n=== RSI (Recursive Self-Improvement) Iteration Report ===");
   console.log(
     `1. Annotations pulled: ${report.annotationsPulled} | Failure clusters: ${report.failureClusters.map((c) => `${c.failureTag}(${c.count})`).join(", ")}`,

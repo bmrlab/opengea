@@ -1327,7 +1327,7 @@ function buildCaseOutputs(
       evidenceCards: snapshot.evidenceCards,
       evidenceGaps: ["自动贩卖机瓶型高度适配需按主流机型尺寸复核。"],
     };
-    const isV2 = version === "v2";
+    const isV2 = version !== "v1";
     return {
       plan_research: {
         briefSummary:
@@ -1535,7 +1535,7 @@ function buildCaseOutputs(
       evidenceCards: snapshot.evidenceCards,
       evidenceGaps: ["常温 6 个月货架末期蛋白沉淀率需中试验证。"],
     };
-    const isV2 = version === "v2";
+    const isV2 = version !== "v1";
     return {
       plan_research: {
         briefSummary:

@@ -204,7 +204,14 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
-  const report = await runJudgeCalibration();
+  let rubricPath: string | undefined;
+  const argv = process.argv.slice(2);
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--rubric" && argv[i + 1]) {
+      rubricPath = resolve(argv[++i]);
+    }
+  }
+  const report = await runJudgeCalibration({ rubricPath });
   console.log("\n=== Judge <-> Human Calibration Report ===");
   console.log(
     `Labeled Traces: ${report.totalTraces} | Agreement: ${(report.agreement * 100).toFixed(1)}% (${report.agreedCount}/${report.totalTraces})`,

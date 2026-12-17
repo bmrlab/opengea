@@ -11,6 +11,11 @@ import {
   type FailureModeTag,
 } from "../lib/schema.ts";
 import {
+  parseStructuredReviewValue,
+  REVIEW_FEEDBACK_KEY,
+  REVIEW_SCORE_KEY,
+} from "../lib/structured-annotation.ts";
+import {
   defaultAnnotationsPath,
   defaultRubricPath,
   readLocalAnnotations,
@@ -38,6 +43,28 @@ const GUARDRAIL_BY_TAG: Record<FailureModeTag, string> = {
     "Audit brandTone alignment explicitly in Step 4 positioning & Step 5 critique against Step 1 hardConstraints.brandTone.",
 };
 
+const STRUCTURED_TAG_TO_FAILURE_MODE: Record<string, FailureModeTag> = {
+  constraint_violation: "missing_constraint",
+  违背硬约束: "missing_constraint",
+  evidence_gap: "hallucinated_source",
+  "证据不足/编造": "hallucinated_source",
+  generic_insight: "generic_insight",
+  洞察空泛: "generic_insight",
+  tool_misuse: "weak_critique",
+  工具调用偏差: "weak_critique",
+  format_issue: "homogenized_concept",
+  "结构/格式问题": "homogenized_concept",
+  instruction_drift: "tone_mismatch",
+  未遵循指令: "tone_mismatch",
+};
+
+function mapTagToFailureMode(rawTag: string): FailureModeTag | null {
+  const trimmed = rawTag.trim();
+  if (!trimmed) return null;
+  if (isFailureModeTag(trimmed)) return trimmed;
+  return STRUCTURED_TAG_TO_FAILURE_MODE[trimmed] ?? null;
+}
+
 function isFailureModeTag(value: string): value is FailureModeTag {
   return (FAILURE_MODE_TAGS as readonly string[]).includes(value);
 }
@@ -45,6 +72,8 @@ function isFailureModeTag(value: string): value is FailureModeTag {
 /**
  * Normalizes exported GEA Open API annotated traces (`GET /api/v1/annotations`)
  * into LocalAnnotationRecord entries for failure-mode clustering and RSI.
+ * Supports both the structured UI codec (`review-feedback` / `review-score` / `step-*-feedback`)
+ * and legacy `-pass` / `-score` / `-failure-modes` / `kind: "correction"` records.
  */
 export function normalizeGeaAnnotatedTraces(
   items: GeaAnnotatedTrace[],
@@ -55,10 +84,18 @@ export function normalizeGeaAnnotatedTraces(
     const failureTags: FailureModeTag[] = [];
     let verdict: "pass" | "fail" = "pass";
     let score = 5;
+    let hasScore = false;
     let correction = "";
     let spanId: string | null = null;
     let targetId = "trace";
     let targetScope: "trace" | "step" | "concept" = "trace";
+
+    const pushTag = (raw: string) => {
+      const mapped = mapTagToFailureMode(raw);
+      if (mapped && !failureTags.includes(mapped)) {
+        failureTags.push(mapped);
+      }
+    };
 
     for (const ann of trace.annotations) {
       if (ann.span_id && !spanId) {
@@ -66,21 +103,56 @@ export function normalizeGeaAnnotatedTraces(
         targetScope = "step";
         targetId = ann.span_name?.replace(/^tool:/u, "") || ann.span_id;
       }
+
+      // Structured UI review feedback (`review-feedback` or `step-<slug>-feedback`)
+      if (
+        (ann.key === REVIEW_FEEDBACK_KEY || ann.key?.endsWith("-feedback")) &&
+        typeof ann.value === "string"
+      ) {
+        const parsed = parseStructuredReviewValue(ann.value);
+        if (parsed) {
+          if (parsed.label === "fail" || parsed.label === "needs_improvement") {
+            verdict = "fail";
+          }
+          score = hasScore ? Math.min(score, parsed.score) : parsed.score;
+          hasScore = true;
+          for (const tag of parsed.tags) {
+            pushTag(tag);
+          }
+          if (parsed.note) {
+            correction = correction ? `${correction}\n${parsed.note}` : parsed.note;
+          }
+          if (parsed.stepName && targetScope === "trace") {
+            targetScope = "step";
+            targetId = parsed.stepName;
+          } else if (parsed.stepName && targetId === spanId) {
+            targetId = parsed.stepName;
+          }
+        }
+      }
+
+      // Structured UI review score (`review-score` or `step-<slug>-score`) and legacy `-score`
+      if (
+        (ann.key === REVIEW_SCORE_KEY || ann.key?.endsWith("-score")) &&
+        typeof ann.value === "number"
+      ) {
+        score = hasScore ? Math.min(score, ann.value) : ann.value;
+        hasScore = true;
+        if (ann.value <= 0.5) {
+          verdict = "fail";
+        }
+      }
+
+      // Legacy boolean pass & failure-modes & correction annotations
       if (ann.key?.endsWith("-pass") && typeof ann.value === "boolean") {
         if (!ann.value) verdict = "fail";
-      }
-      if (ann.key?.endsWith("-score") && typeof ann.value === "number") {
-        score = Math.min(score, ann.value);
       }
       if (
         ann.key?.endsWith("-failure-modes") &&
         typeof ann.value === "string"
       ) {
         for (const rawTag of ann.value.split(",")) {
-          const trimmed = rawTag.trim();
-          if (isFailureModeTag(trimmed) && !failureTags.includes(trimmed)) {
-            failureTags.push(trimmed);
-          }
+          pushTag(rawTag);
         }
       }
       if (ann.kind === "correction" && typeof ann.value === "string") {
@@ -182,6 +254,7 @@ export async function pullAndClusterAnnotations(options: {
   source?: "auto" | "local" | "gea";
   annotationsPath?: string;
   rubricPath?: string;
+  rubricOutPath?: string;
   updateRubricFile?: boolean;
   baseDir?: string;
 } = {}): Promise<{
@@ -194,6 +267,7 @@ export async function pullAndClusterAnnotations(options: {
   const annotationsPath =
     options.annotationsPath ?? defaultAnnotationsPath(baseDir);
   const rubricPath = options.rubricPath ?? defaultRubricPath(baseDir);
+  const rubricOutPath = options.rubricOutPath ?? rubricPath;
   const geaConfig = readGeaConfigFromEnv();
   const mode = options.source ?? "auto";
 
@@ -227,7 +301,7 @@ export async function pullAndClusterAnnotations(options: {
   };
 
   if (options.updateRubricFile !== false) {
-    await writeRubric(updatedRubric, rubricPath);
+    await writeRubric(updatedRubric, rubricOutPath);
   }
 
   return {
@@ -241,24 +315,28 @@ export async function pullAndClusterAnnotations(options: {
 function parseCliArgs(argv: string[]) {
   let source: "auto" | "local" | "gea" = "auto";
   let noWrite = false;
+  let rubricOutPath: string | undefined;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--source" && argv[i + 1]) {
       const next = argv[++i];
       if (next === "local" || next === "gea" || next === "auto") source = next;
     } else if (argv[i] === "--no-write") {
       noWrite = true;
+    } else if (argv[i] === "--rubric-out" && argv[i + 1]) {
+      rubricOutPath = resolve(argv[++i]);
     }
   }
-  return { source, noWrite };
+  return { source, noWrite, rubricOutPath };
 }
 
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
-  const { source, noWrite } = parseCliArgs(process.argv.slice(2));
+  const { source, noWrite, rubricOutPath } = parseCliArgs(process.argv.slice(2));
   const result = await pullAndClusterAnnotations({
     source,
+    rubricOutPath,
     updateRubricFile: !noWrite,
   });
 
@@ -280,6 +358,6 @@ if (
     }
   }
   if (!noWrite) {
-    console.log(`\nUpdated executable rubric: ${defaultRubricPath()}`);
+    console.log(`\nUpdated executable rubric: ${rubricOutPath ?? defaultRubricPath()}`);
   }
 }

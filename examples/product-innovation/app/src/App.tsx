@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PromptVersion } from "../../instructions.ts";
+import type { BenchmarkEvolutionPayload } from "../../lib/benchmark-evolution.ts";
 import type { RunUsageRecord } from "../../lib/run-usage.ts";
 import {
   buildStructuredAnnotationBodies,
@@ -16,6 +17,7 @@ import {
   getAllRunUsage,
   getAnnotationContext,
   getAuthSession,
+  getBenchmarkEvolution,
   getFullTrace,
   getOAuthLoginUrl,
   listSessionMessages,
@@ -34,7 +36,9 @@ import {
   type GeaAnnotationItem,
   type GeaSessionItem,
   type GeaTraceListItem,
+  type VersionedAgentSlot,
 } from "./api.ts";
+import { BenchmarkView } from "./components/BenchmarkView.tsx";
 import { ChatStage } from "./components/ChatStage.tsx";
 import { SetupGate } from "./components/SetupGate.tsx";
 import { SignInGate } from "./components/SignInGate.tsx";
@@ -85,8 +89,17 @@ function VersionStudio({
   const [workspaceDraft, setWorkspaceDraft] = useState("");
 
   const [appAgent, setAppAgent] = useState<GeaAgentItem | null>(null);
+  const [versionSlots, setVersionSlots] = useState<VersionedAgentSlot[]>([]);
   const [agentConfigIssue, setAgentConfigIssue] =
     useState<ConfiguredAgentResolution | null>(null);
+  const [activeView, setActiveView] = useState<"chat" | "benchmark">("chat");
+  const [benchmarkData, setBenchmarkData] =
+    useState<BenchmarkEvolutionPayload | null>(null);
+  const [benchmarkLoading, setBenchmarkLoading] = useState(false);
+  const [prefillPrompt, setPrefillPrompt] = useState<{
+    id: number;
+    text: string;
+  } | null>(null);
   const [sessions, setSessions] = useState<GeaSessionItem[]>([]);
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
 
@@ -232,6 +245,8 @@ function VersionStudio({
       ]);
       setUsageByRunId(storedUsage);
 
+      setVersionSlots(versionRes.versions);
+
       if (!versionRes.found) {
         setAppAgent(null);
         setAgentConfigIssue({
@@ -248,20 +263,37 @@ function VersionStudio({
         return;
       }
 
-      const chosenSlot =
-        versionRes.versions.find((s) => s.version === version && s.found && s.agent) ??
-        versionRes.versions.find((s) => s.found && s.agent) ??
-        null;
+      const exactSlot = versionRes.versions.find(
+        (s) => s.version === version && s.found && s.agent,
+      );
 
-      if (!chosenSlot?.agent) {
+      if (!exactSlot?.agent) {
+        // Never masquerade another version's agent under this version's badge or benchmark attribution
+        const expectedForVersion =
+          versionRes.versions.find((s) => s.version === version)?.expectedSlug ??
+          `${versionRes.expectedSlug}-${version}`;
         setAppAgent(null);
+        setAgentConfigIssue({
+          found: false,
+          endpoint: versionRes.endpoint,
+          environment: versionRes.environment,
+          expectedSlug: expectedForVersion,
+          expectedId: versionRes.expectedId,
+          isLocalBackend: versionRes.isLocalBackend,
+          availableAgents: versionRes.availableAgents,
+          error: {
+            code: "VERSION_AGENT_NOT_FOUND",
+            message: `Agent "${expectedForVersion}" is not deployed in this workspace. Switch to an available version instead of falling back.`,
+          },
+        });
         setSessions([]);
         return;
       }
 
-      setAppAgent(chosenSlot.agent);
+      const chosenAgent = exactSlot.agent;
+      setAppAgent(chosenAgent);
       setAgentConfigIssue(null);
-      const sessionList = await listSessions(chosenSlot.agent.id, envArg);
+      const sessionList = await listSessions(chosenAgent.id, envArg);
       setSessions(sessionList);
 
       const initialSession = matchSessionByQuery(sessionList, {
@@ -270,7 +302,7 @@ function VersionStudio({
         runIdQuery,
       });
       if (initialSession) {
-        await loadSessionConversation(initialSession, chosenSlot.agent.id, {
+        await loadSessionConversation(initialSession, chosenAgent.id, {
           autoOpenTrace: true,
           preferredRunId: runIdQuery,
         });
@@ -278,6 +310,21 @@ function VersionStudio({
     },
     [version, caseQuery, sessionIdQuery, runIdQuery, loadSessionConversation],
   );
+
+  const refreshBenchmarks = useCallback(async () => {
+    setBenchmarkLoading(true);
+    try {
+      const data = await getBenchmarkEvolution();
+      setBenchmarkData(data);
+    } finally {
+      setBenchmarkLoading(false);
+    }
+  }, []);
+
+  const openBenchmarkView = useCallback(() => {
+    setActiveView("benchmark");
+    void refreshBenchmarks();
+  }, [refreshBenchmarks]);
 
   const loadSessionAndInit = useCallback(async () => {
     setBootError(null);
@@ -977,17 +1024,29 @@ function VersionStudio({
               </button>
             )}
             <nav className="version-nav" aria-label="Agent versions" style={{ display: "inline-flex", gap: 4 }}>
-              {(["v1", "v2", "v3"] as const).map((ver) => (
-                <button
-                  key={ver}
-                  type="button"
-                  className={`btn-ghost btn-xs${ver === version ? " active" : ""}`}
-                  onClick={() => onNavigate(`/${ver}`)}
-                  disabled={isStreaming}
-                >
-                  {ver}
-                </button>
-              ))}
+              {(["v1", "v2", "v3"] as const).map((ver) => {
+                const slot = versionSlots.find((s) => s.version === ver);
+                const unavailable = Boolean(slot && !slot.found);
+                return (
+                  <button
+                    key={ver}
+                    type="button"
+                    className={`btn-ghost btn-xs${ver === version ? " active" : ""}`}
+                    onClick={() => {
+                      setActiveView("chat");
+                      onNavigate(`/${ver}`);
+                    }}
+                    disabled={isStreaming || unavailable}
+                    title={
+                      unavailable
+                        ? `${slot?.expectedSlug ?? ver} 未部署`
+                        : VERSION_BADGES[ver].description
+                    }
+                  >
+                    {ver}
+                  </button>
+                );
+              })}
             </nav>
             <div
               className={`version-pinned-badge ver-${version}`}
@@ -996,6 +1055,20 @@ function VersionStudio({
               <span className="version-pinned-dot" />
               <span>{badge.badgeText}</span>
             </div>
+            <button
+              type="button"
+              className={`btn-ghost btn-xs${activeView === "benchmark" ? " active" : ""}`}
+              onClick={() => {
+                if (activeView === "benchmark") {
+                  setActiveView("chat");
+                } else {
+                  openBenchmarkView();
+                }
+              }}
+              disabled={isStreaming}
+            >
+              {activeView === "benchmark" ? "返回对话" : "Benchmark"}
+            </button>
           </div>
 
           <div className="topbar-right">
@@ -1060,6 +1133,26 @@ function VersionStudio({
           </div>
         </header>
 
+        {activeView === "benchmark" ? (
+          <BenchmarkView
+            data={benchmarkData}
+            loading={benchmarkLoading}
+            onRefresh={() => void refreshBenchmarks()}
+            onJumpToTrace={(targetVersion, sessionId, runId) => {
+              setActiveView("chat");
+              const qs = new URLSearchParams({ sessionId });
+              if (runId) qs.set("runId", runId);
+              onNavigate(`/${targetVersion}?${qs.toString()}`);
+            }}
+            onRunCaseInChat={(targetVersion, brief) => {
+              setPrefillPrompt({ id: Date.now(), text: brief });
+              setActiveView("chat");
+              if (targetVersion !== version) {
+                onNavigate(`/${targetVersion}`);
+              }
+            }}
+          />
+        ) : (
         <div className="workspace-split">
           <ChatStage
             messages={messages}
@@ -1067,7 +1160,7 @@ function VersionStudio({
             activeVersionLabel={badge.shortTitle}
             agentConfigIssue={agentConfigIssue}
             activeSessionTitle={activeSession?.title ?? null}
-            prefillPrompt={null}
+            prefillPrompt={prefillPrompt}
             isStreaming={isStreaming}
             isLoadingSession={isLoadingSession}
             activeRunId={activeRunId}
@@ -1120,10 +1213,12 @@ function VersionStudio({
                 }}
                 onTraceResolved={handleTraceResolved}
                 onAnnotationsChange={handleAnnotationsChange}
+                onOpenBenchmark={openBenchmarkView}
               />
             </>
           )}
         </div>
+        )}
       </div>
     </div>
   );

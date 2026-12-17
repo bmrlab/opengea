@@ -21,7 +21,7 @@
     "eval:run": "node eval/run-benchmark.ts",
     "eval:compare": "node eval/compare-runs.ts",
     "eval:rsi": "node eval/rsi-iterate.ts",
-    "demo:closed-loop": "pnpm eval:pull-annotations && pnpm eval:calibrate-judge && pnpm eval:run -- --version v1 && pnpm eval:run -- --version v2 && pnpm eval:compare && pnpm eval:rsi"
+    "demo:closed-loop": "pnpm eval:pull-annotations -- --source local --rubric-out eval/runs/rubric.json && pnpm eval:calibrate-judge -- --rubric eval/runs/rubric.json && pnpm eval:run -- --version v1 --rubric eval/runs/rubric.json && pnpm eval:run -- --version v2 --rubric eval/runs/rubric.json && pnpm eval:compare && pnpm eval:rsi -- --source local --rubric eval/runs/rubric.json"
   },
   "dependencies": {
     "@gea-ai/agent-sdk": "0.2.261215-alpha.0",

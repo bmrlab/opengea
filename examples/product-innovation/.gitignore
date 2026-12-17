@@ -5,6 +5,7 @@ node_modules/
 .env.local
 dist/
 app/dist/
+eval/runs/
 *.gea-agent.zip
 *.tar.gz
 *.tgz

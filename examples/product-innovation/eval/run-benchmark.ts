@@ -114,16 +114,25 @@ export async function executeBenchmarkRun(options: {
   return report;
 }
 
-function parseCliArgs(argv: string[]) {
+export function parseBenchmarkCliArgs(argv: string[]) {
   let version: PromptVersion = "v1";
   let outputPath: string | undefined;
+  let rubricPath: string | undefined;
   let caseIds: string[] | undefined;
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === "--version" && argv[i + 1]) {
+    if (argv[i] === "--version") {
       const next = argv[++i];
-      if (next === "v1" || next === "v2") version = next;
+      if (next === "v1" || next === "v2" || next === "v3") {
+        version = next;
+      } else {
+        throw new Error(
+          `Unsupported --version "${next ?? ""}". Expected one of: v1, v2, v3.`,
+        );
+      }
     } else if (argv[i] === "--out" && argv[i + 1]) {
       outputPath = resolve(argv[++i]);
+    } else if (argv[i] === "--rubric" && argv[i + 1]) {
+      rubricPath = resolve(argv[++i]);
     } else if (argv[i] === "--cases" && argv[i + 1]) {
       caseIds = argv[++i]
         .split(",")
@@ -131,15 +140,22 @@ function parseCliArgs(argv: string[]) {
         .filter(Boolean);
     }
   }
-  return { version, outputPath, caseIds };
+  return { version, outputPath, rubricPath, caseIds };
 }
 
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
-  const { version, outputPath, caseIds } = parseCliArgs(process.argv.slice(2));
-  const report = await executeBenchmarkRun({ version, outputPath, caseIds });
+  const { version, outputPath, rubricPath, caseIds } = parseBenchmarkCliArgs(
+    process.argv.slice(2),
+  );
+  const report = await executeBenchmarkRun({
+    version,
+    outputPath,
+    rubricPath,
+    caseIds,
+  });
   console.log(formatBenchmarkRunSummary(report));
   console.log(
     `Saved run artifact: ${outputPath ?? resolve(EXAMPLE_ROOT, "eval/runs", `${version}.json`)}`,
