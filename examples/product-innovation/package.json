@@ -1,0 +1,46 @@
+{
+  "name": "product-innovation-live-chat-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:all": "pnpm app:build && node scripts/dev.mjs --with-app",
+    "validate": "gea agent validate .",
+    "pack:agent": "gea agent pack .",
+    "deploy:preview": "gea worker deploy .",
+    "type-check": "tsc --noEmit",
+    "app:build": "vite build --config app/vite.config.ts",
+    "app:serve": "node app/server.ts --port 4321",
+    "app:dev": "pnpm app:build && node app/server.ts --port 4321",
+    "app:dev:local": "pnpm app:build && GEA_AGENTS_API_URL=http://127.0.0.1:8788 node app/server.ts --port 4321",
+    "app:vite": "vite --config app/vite.config.ts",
+    "build": "pnpm app:build",
+    "test": "node --test tests/*.test.ts",
+    "eval:pull-annotations": "node eval/pull-annotations.ts",
+    "eval:calibrate-judge": "node eval/calibrate-judge.ts",
+    "eval:run": "node eval/run-benchmark.ts",
+    "eval:compare": "node eval/compare-runs.ts",
+    "eval:rsi": "node eval/rsi-iterate.ts",
+    "demo:closed-loop": "pnpm eval:pull-annotations -- --source local --rubric-out eval/runs/rubric.json && pnpm eval:calibrate-judge -- --rubric eval/runs/rubric.json && pnpm eval:run -- --version v1 --rubric eval/runs/rubric.json && pnpm eval:run -- --version v2 --rubric eval/runs/rubric.json && pnpm eval:compare && pnpm eval:rsi -- --source local --rubric eval/runs/rubric.json"
+  },
+  "dependencies": {
+    "@gea-ai/agent-sdk": "0.2.261215-alpha.0",
+    "@gea-ai/contract": "0.2.261215-alpha.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261113.1",
+    "@types/node": "24.10.1",
+    "@types/react": "19.1.2",
+    "@types/react-dom": "19.1.2",
+    "@vitejs/plugin-react": "4.4.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "typescript": "7.0.2",
+    "vite": "6.3.5"
+  },
+  "engines": {
+    "node": ">=24.16.0 <25"
+  },
+  "packageManager": "pnpm@12.27.0"
+}

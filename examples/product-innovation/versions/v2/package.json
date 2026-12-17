@@ -1,0 +1,12 @@
+{
+  "name": "product-innovation-v2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "gea agent dev .",
+    "validate": "gea agent validate ."
+  },
+  "dependencies": {
+    "@gea-ai/agent-sdk": "0.2.261215-alpha.0"
+  }
+}

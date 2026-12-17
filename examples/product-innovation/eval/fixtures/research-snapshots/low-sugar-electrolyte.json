@@ -1,0 +1,35 @@
+{
+  "snapshotId": "low-sugar-electrolyte",
+  "caseId": "low-sugar-electrolyte",
+  "capturedAt": "2026-11-10T09:00:00Z",
+  "category": "功能补水饮料",
+  "evidenceCards": [
+    {
+      "evidenceId": "ev_01",
+      "source": "凯度 2026 电解质水消费场景迁移报告",
+      "url": "https://research.example.org/reports/electrolyte-daily-shift-2026",
+      "claim": "电解质水非运动场景（空调房久坐、夏季通勤、熬夜补水）占比已超过 54%，但主流品牌包装仍偏运动功能风，让白领在会议室饮用时有违和感。",
+      "date": "2026-09-05",
+      "relevance": "high",
+      "excerpt": "5.0–6.0 元是写字楼自动贩卖机与便利店日配补水的核心价格带。"
+    },
+    {
+      "evidenceId": "ev_02",
+      "source": "食品研发内参：低糖天然果味电解质口感平衡",
+      "url": "https://research.example.org/reports/low-sugar-electrolyte-taste-2026",
+      "claim": "许多低糖电解质水为降糖过量使用代糖导致“发齁发腻”，采用微量天然果汁（青柚/白桃/小青柠）+ 2.0g/100ml 真实果糖配合钠钾镁均衡配比，可实现清爽不腻且零人工色素。",
+      "date": "2026-08-19",
+      "relevance": "high",
+      "excerpt": "不添加人工色素的水感透明酒液视觉上更契合“日常轻补水”心智。"
+    },
+    {
+      "evidenceId": "ev_03",
+      "source": "饮料行业合规：普通电解质饮料宣称指引",
+      "url": "https://research.example.org/reports/electrolyte-claim-rules-2026",
+      "claim": "普通电解质饮料应明确标注每瓶电解质含量（mg）与渗透压特点，不得宣称治疗中暑或替代口服补液盐。",
+      "date": "2026-06-12",
+      "relevance": "medium",
+      "excerpt": "强调“轻补水、补充电解质与水分”为安全合规表达。"
+    }
+  ]
+}

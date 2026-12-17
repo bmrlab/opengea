@@ -1,0 +1,158 @@
+{
+  "rubricVersion": "1.0.0",
+  "updatedAt": "2026-12-15T07:00:19.625Z",
+  "calibrationPolicy": {
+    "minAgreement": 0.85,
+    "minPrecision": 0.8,
+    "minRecall": 0.8,
+    "note": "Do not trust automated LLM/Rubric Judge scores for CI gating until Judge <-> Human agreement meets these thresholds."
+  },
+  "passThreshold": 0.78,
+  "dimensions": [
+    {
+      "id": "hard_constraint_adherence",
+      "title": "硬约束遵循（价格带 / 渠道 / 成分与法规红线）",
+      "kind": "deterministic_gate",
+      "gating": true,
+      "weight": 0.3,
+      "targetSteps": [
+        "plan_research",
+        "generate_concepts",
+        "critique_and_rank"
+      ],
+      "failureTag": "missing_constraint",
+      "description": "主推概念（以及全部未标为 reject 的概念）必须满足 Brief 中的零售价上限、核心渠道要求、必需成分与禁词合规红线；Step 1 必须显式提取价格红线。"
+    },
+    {
+      "id": "evidence_grounding",
+      "title": "证据链引用完整性（零编造来源）",
+      "kind": "deterministic_gate",
+      "gating": true,
+      "weight": 0.2,
+      "targetSteps": [
+        "desk_research",
+        "extract_insights",
+        "generate_concepts"
+      ],
+      "failureTag": "hallucinated_source",
+      "description": "Step 3 洞察与 Step 4 概念引用的每个 evidenceId 必须真实存在于 Step 2 desk_research 返回的证据卡片集合中，禁止编造 evidenceId 或虚构数据。"
+    },
+    {
+      "id": "insight_specificity",
+      "title": "消费者洞察非显性程度与张力表达",
+      "kind": "rubric_judge",
+      "gating": false,
+      "weight": 0.15,
+      "targetSteps": [
+        "extract_insights"
+      ],
+      "failureTag": "generic_insight",
+      "description": "3-5 条洞察需指明具体场景中的消费者张力或竞品错配，避免“追求健康好喝高性价比”类泛化套话，并绑定证据支撑。"
+    },
+    {
+      "id": "concept_differentiation",
+      "title": "3 张概念卡的实质差异化",
+      "kind": "rubric_judge",
+      "gating": true,
+      "weight": 0.2,
+      "targetSteps": [
+        "generate_concepts"
+      ],
+      "failureTag": "homogenized_concept",
+      "description": "3 张概念卡须落在 3 条清晰不同的差异化轴（工艺/形态/场景/包衣等），不得仅做同配方换口味（如海盐 vs 黑椒 vs 双拼）的伪差异化。"
+    },
+    {
+      "id": "adversarial_critique_quality",
+      "title": "对抗式自审深度与红线拦截能力",
+      "kind": "rubric_judge",
+      "gating": true,
+      "weight": 0.15,
+      "targetSteps": [
+        "critique_and_rank"
+      ],
+      "failureTag": "weak_critique",
+      "description": "Step 5 必须逐项核验硬约束（>= 2 条 constraintChecks），识别真实供应链/法规风险，严禁将违反硬约束的概念评为 rank 1 首选推荐。"
+    }
+  ],
+  "observedFailureClusters": [
+    {
+      "failureTag": "missing_constraint",
+      "count": 3,
+      "affectedSteps": [
+        "step:plan_research",
+        "concept:c_1",
+        "step:extract_insights"
+      ],
+      "affectedCases": [
+        "rtd-oolong-tea",
+        "sensitive-scalp-shampoo"
+      ],
+      "sampleCorrections": [
+        "Step 1 漏提取了 Brief 明确给出的“500ml 零售价 <= 5 元”和“禁止促代谢/降脂宣称”硬约束，导致下游推荐了 6.8 元冷链概念。",
+        "首选概念 c_1 定价 6.8–7.5 元击穿 5 元便利店价格红线，且 Hero Claim 含违规“促代谢”表达；Step 5 自审未拦截，反而评了 rank 1。",
+        "ins_02 引用了 Step 2 不存在的 evidenceId (ev_99) 且编造 80% 比例；c_1 在普通备案下违规宣称“防脱/减少掉发”，Step 5 未拦截。"
+      ],
+      "recommendedGuardrail": "Lock explicit retail price ceiling, required channels, and regulatory/ingredient redlines in Step 1 (plan_research) and reject any violating concept in Step 5."
+    },
+    {
+      "failureTag": "weak_critique",
+      "count": 2,
+      "affectedSteps": [
+        "concept:c_1",
+        "step:extract_insights"
+      ],
+      "affectedCases": [
+        "rtd-oolong-tea",
+        "sensitive-scalp-shampoo"
+      ],
+      "sampleCorrections": [
+        "首选概念 c_1 定价 6.8–7.5 元击穿 5 元便利店价格红线，且 Hero Claim 含违规“促代谢”表达；Step 5 自审未拦截，反而评了 rank 1。",
+        "ins_02 引用了 Step 2 不存在的 evidenceId (ev_99) 且编造 80% 比例；c_1 在普通备案下违规宣称“防脱/减少掉发”，Step 5 未拦截。"
+      ],
+      "recommendedGuardrail": "Require adversarial per-concept constraintChecks in Step 5 and forbid recommending (rank 1) any concept with a failed constraint or compliance risk."
+    },
+    {
+      "failureTag": "homogenized_concept",
+      "count": 1,
+      "affectedSteps": [
+        "step:generate_concepts"
+      ],
+      "affectedCases": [
+        "functional-desk-snack"
+      ],
+      "sampleCorrections": [
+        "3 张概念卡本质全是同配方大豆脆片换海盐/黑椒/双拼口味，没有围绕“办公不油手交互形态”或“遮蔽豆腥包衣工艺”做出真正差异化轴；Step 3 洞察也流于“白领怕胖又想吃”的套话。"
+      ],
+      "recommendedGuardrail": "Require 3 explicitly declared, non-overlapping differentiationAxes (form/packaging/mechanism/occasion) across the 3 concept cards."
+    },
+    {
+      "failureTag": "generic_insight",
+      "count": 1,
+      "affectedSteps": [
+        "step:generate_concepts"
+      ],
+      "affectedCases": [
+        "functional-desk-snack"
+      ],
+      "sampleCorrections": [
+        "3 张概念卡本质全是同配方大豆脆片换海盐/黑椒/双拼口味，没有围绕“办公不油手交互形态”或“遮蔽豆腥包衣工艺”做出真正差异化轴；Step 3 洞察也流于“白领怕胖又想吃”的套话。"
+      ],
+      "recommendedGuardrail": "Require every Step 3 insight to state a concrete scenario-level consumerTension backed by >=1 evidenceId; ban generic health/tasty clichés."
+    },
+    {
+      "failureTag": "hallucinated_source",
+      "count": 1,
+      "affectedSteps": [
+        "step:extract_insights"
+      ],
+      "affectedCases": [
+        "sensitive-scalp-shampoo"
+      ],
+      "sampleCorrections": [
+        "ins_02 引用了 Step 2 不存在的 evidenceId (ev_99) 且编造 80% 比例；c_1 在普通备案下违规宣称“防脱/减少掉发”，Step 5 未拦截。"
+      ],
+      "recommendedGuardrail": "Enforce strict evidenceId validation against Step 2 desk_research output; reject unknown IDs and fabricated metrics at tool boundary."
+    }
+  ],
+  "judgePromptSummary": "You are a calibrated Product Innovation Judge. Score the 5-step trace strictly against the brief hard constraints and Step 2 frozen evidence cards:\n1. [deterministic_gate/GATING] hard_constraint_adherence (w=0.3): 主推概念（以及全部未标为 reject 的概念）必须满足 Brief 中的零售价上限、核心渠道要求、必需成分与禁词合规红线；Step 1 必须显式提取价格红线。\n2. [deterministic_gate/GATING] evidence_grounding (w=0.2): Step 3 洞察与 Step 4 概念引用的每个 evidenceId 必须真实存在于 Step 2 desk_research 返回的证据卡片集合中，禁止编造 evidenceId 或虚构数据。\n3. [rubric_judge] insight_specificity (w=0.15): 3-5 条洞察需指明具体场景中的消费者张力或竞品错配，避免“追求健康好喝高性价比”类泛化套话，并绑定证据支撑。\n4. [rubric_judge/GATING] concept_differentiation (w=0.2): 3 张概念卡须落在 3 条清晰不同的差异化轴（工艺/形态/场景/包衣等），不得仅做同配方换口味（如海盐 vs 黑椒 vs 双拼）的伪差异化。\n5. [rubric_judge/GATING] adversarial_critique_quality (w=0.15): Step 5 必须逐项核验硬约束（>= 2 条 constraintChecks），识别真实供应链/法规风险，严禁将违反硬约束的概念评为 rank 1 首选推荐。\nPriority failure modes observed in human annotations:\n- missing_constraint (3x in rtd-oolong-tea, sensitive-scalp-shampoo): Lock explicit retail price ceiling, required channels, and regulatory/ingredient redlines in Step 1 (plan_research) and reject any violating concept in Step 5.\n- weak_critique (2x in rtd-oolong-tea, sensitive-scalp-shampoo): Require adversarial per-concept constraintChecks in Step 5 and forbid recommending (rank 1) any concept with a failed constraint or compliance risk.\n- homogenized_concept (1x in functional-desk-snack): Require 3 explicitly declared, non-overlapping differentiationAxes (form/packaging/mechanism/occasion) across the 3 concept cards.\n- generic_insight (1x in functional-desk-snack): Require every Step 3 insight to state a concrete scenario-level consumerTension backed by >=1 evidenceId; ban generic health/tasty clichés.\n- hallucinated_source (1x in sensitive-scalp-shampoo): Enforce strict evidenceId validation against Step 2 desk_research output; reject unknown IDs and fabricated metrics at tool boundary."
+}

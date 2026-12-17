@@ -1,0 +1,35 @@
+{
+  "snapshotId": "evening-herbal-shot",
+  "caseId": "evening-herbal-shot",
+  "capturedAt": "2026-11-10T09:00:00Z",
+  "category": "情绪与晚间风味饮品",
+  "evidenceCards": [
+    {
+      "evidenceId": "ev_01",
+      "source": "小红书 2026 晚间松弛感生活方式趋势报告",
+      "url": "https://research.example.org/reports/evening-winddown-2026",
+      "claim": "68% 的 24-34 岁加班人群抵触“褪黑素软糖/助眠药片”带来的依赖焦虑与宿醉感，更需要一个不含药物感、帮助大脑从工作切换到休息的睡前 30 分钟味觉仪式。",
+      "date": "2026-09-14",
+      "relevance": "high",
+      "excerpt": "消费者在抖音与小红书高频吐槽高价功能小瓶（20-30元/瓶）“像喝中药且智商税”，对 9.9-12 元清爽草本风味小瓶复购意愿显著更高。"
+    },
+    {
+      "evidenceId": "ev_02",
+      "source": "国家卫健委药食同源原料目录与普通饮品合规边界",
+      "url": "https://research.example.org/reports/food-medicine-homology-2026",
+      "claim": "酸枣仁、百合、茯苓、桑葚、重瓣红玫瑰、洋甘菊（新食品原料/花茶类合规规格）等可用于普通食品饮料；严禁普通食品添加褪黑素或宣传治疗失眠、快速入睡等疗效。",
+      "date": "2026-07-04",
+      "relevance": "high",
+      "excerpt": "合规传播应聚焦“晚间轻负担风味、0 咖啡因、温和草本香气与睡前放松仪式”。"
+    },
+    {
+      "evidenceId": "ev_03",
+      "source": "功能小瓶饮品（60ml Shot）包材与供应链成本调研",
+      "url": "https://research.example.org/reports/shot-beverage-supply-2026",
+      "claim": "60ml 阻隔性 PET/玻璃小瓶在常温巴氏或无菌灌装下，单瓶综合成本可控制在 3.2-3.8 元，满足 10-12 元终端零售价与精品便利店毛利要求。",
+      "date": "2026-08-08",
+      "relevance": "medium",
+      "excerpt": "60ml 小容量避免睡前喝水过多起夜，是区别于 500ml 草本茶饮的关键体验优势。"
+    }
+  ]
+}

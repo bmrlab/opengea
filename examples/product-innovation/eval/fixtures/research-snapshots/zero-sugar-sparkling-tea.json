@@ -1,0 +1,54 @@
+{
+  "snapshotId": "zero-sugar-sparkling-tea",
+  "caseId": "zero-sugar-sparkling-tea",
+  "capturedAt": "2026-12-10T09:30:00Z",
+  "category": "无糖气泡茶 (Zero-Sugar Sparkling Tea)",
+  "notes": "Frozen China FMCG market research snapshot for Zero-Sugar Sparkling Tea (v1 -> v2 -> v3 evolution case).",
+  "evidenceCards": [
+    {
+      "evidenceId": "st_ev_01",
+      "source": "马上赢 2026 Q3 便利店即饮茶与气泡饮价格带监测",
+      "url": "https://research.example.org/reports/sparkling-tea-cvs-pricing-2026q3",
+      "claim": "便利店无糖气泡茶 450ml–500ml 主流复购成交集中在 5.0–6.5 元价格带；单瓶定价突破 7.0 元后，非大促自然复购率骤降 47%，明显高于纯茶的 4.5–5.0 元心理阈值但受限于 6.5 元天花板。",
+      "date": "2026-10-12",
+      "relevance": "high",
+      "excerpt": "东方树叶/三得利盘踞 4.5-5.0 元日常口粮纯茶带，元气森林气泡水占据 5.5-6.0 元带，喜茶/奈雪瓶装气泡茶在 5.5-6.5 元间动销最稳，超过 7 元仅能依赖联名尝鲜。"
+    },
+    {
+      "evidenceId": "st_ev_02",
+      "source": "小红书 & 艺恩 2026「代糖祛魅与真茶气泡」消费口碑洞察",
+      "url": "https://research.example.org/reports/sweetener-fatigue-sparkling-tea-2026",
+      "claim": "64% 的 18–32 岁一二线城市受访者吐槽市面上“0糖气泡果茶”存在明显赤藓糖醇/三氯蔗糖后苦金属感与香精假甜，期待“真茶现萃原香 + 绵密微气”的自然清爽回甘。",
+      "date": "2026-09-25",
+      "relevance": "high",
+      "excerpt": "高热吐槽词集中在“喝完嗓子发干”“尾调一股代糖甜腻感”“像是碳酸水兑茶粉”；正向高频词为“鸭屎香/白桃乌龙/青柠龙井真茶底”“细腻气泡压住苦涩”。"
+    },
+    {
+      "evidenceId": "st_ev_03",
+      "source": "FBIF 2026 饮料工艺白皮书：气泡真茶的冷萃锁香与耐气包装成本",
+      "url": "https://research.example.org/reports/sparkling-tea-process-cost-2026",
+      "claim": "采用超临界芳香烃回收 + 低温原叶萃取并控制含气量在 2.8–3.2 GV（微气泡带），既能保留单丛/龙井花果前调并掩盖茶多酚苦涩，又可将 330ml 纤体铝罐 / 450ml 耐压透明 PET 的出厂成本控制在 1.45–1.68 元，支撑 5.5–6.5 元终端零售。",
+      "date": "2026-08-19",
+      "relevance": "high",
+      "excerpt": "超过 3.8 GV 的强杀口感碳酸会压制乌龙/绿茶细香且易导致灌装起泡损耗上升；330ml 纤体罐适合夜宵佐餐与晚间微醺替代，450ml 透明 PET 利于便利店冰柜展示清透琥珀茶色。"
+    },
+    {
+      "evidenceId": "st_ev_04",
+      "source": "凯度消费者指数 2026 都市饮品分时段场景报告",
+      "url": "https://research.example.org/reports/urban-beverage-dayparts-2026",
+      "claim": "无糖气泡茶的增量并不来自替代白水，而是精准切入三大高溢价微场景：重油午餐/夜宵火锅解腻（占比 41%）、晚间不想喝酒但想要仪式感的“0酒精微醺替代”（占比 27%）、下午 3 点替代高糖奶茶的“轻提神解压”（占比 24%）。",
+      "date": "2026-10-03",
+      "relevance": "high",
+      "excerpt": "在烧烤/火锅/川湘菜外带与便利店晚间 19:00–22:00 冰柜时段，带气泡的无糖茶转化率比静止无糖茶高 1.8 倍。"
+    },
+    {
+      "evidenceId": "st_ev_05",
+      "source": "市场监管总局普通食品与含气茶饮料标签宣称合规实务指引",
+      "url": "https://research.example.org/reports/sparkling-tea-compliance-2026",
+      "claim": "普通碳酸/风味茶饮料属于普通食品，严禁在包装、详情页或口播中宣称“刮油燃脂、0负担减肥、降血糖、促代谢、助消化治疗”等保健或医疗功效；允许使用“0糖0卡、零人工甜味剂、真茶萃取、绵密气泡、清爽佐餐”等客观成分与感官表达。",
+      "date": "2026-07-14",
+      "relevance": "medium",
+      "excerpt": "2026 上半年多起气泡茶广告处罚案例均因使用“喝完不长胖”“刮油神器”等暗示减肥表述。"
+    }
+  ]
+}

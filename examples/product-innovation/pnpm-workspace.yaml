@@ -1,0 +1,12 @@
+packages:
+  - .
+allowBuilds:
+  "@mongodb-js/zstd": false
+  node-liblzma: false
+  protobufjs: false
+  esbuild: true
+minimumReleaseAgeExclude:
+  - "@cloudflare/workers-types@5.20261113.1"
+  - "@gea-ai/agent-sdk@0.2.261215-alpha.0"
+  - "@gea-ai/contract@0.2.261215-alpha.0"
+  - "zod@4.6.7"

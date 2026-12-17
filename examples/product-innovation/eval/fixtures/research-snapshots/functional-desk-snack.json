@@ -1,0 +1,44 @@
+{
+  "snapshotId": "functional-desk-snack",
+  "caseId": "functional-desk-snack",
+  "capturedAt": "2026-11-10T09:00:00Z",
+  "category": "功能性休闲零食",
+  "evidenceCards": [
+    {
+      "evidenceId": "ev_01",
+      "source": "盒马 2026 办公休闲零食消费洞察",
+      "url": "https://research.example.org/reports/hema-desk-snacks-2026",
+      "claim": "写字楼下午 3-5 点零食购买中，“不油手、不掉渣、单手可取”成为继低卡之后的第二大复购决定因素，盒马 12-15 元小包装复购率最高。",
+      "date": "2026-09-02",
+      "relevance": "high",
+      "excerpt": "传统烘焙脆片表面喷油调味导致手指沾粉，许多用户被迫用纸巾垫着吃或在开会间隙放弃食用。"
+    },
+    {
+      "evidenceId": "ev_02",
+      "source": "魔镜洞察 2026 高蛋白零食负面评价文本分析",
+      "url": "https://research.example.org/reports/protein-snack-reviews-2026",
+      "claim": "市面大豆蛋白脆片差评高度集中在“豆腥味重、口感干噎、像吃纸板”三点，且 70% 以上新品扎堆海盐/黑胡椒单一风味。",
+      "date": "2026-08-14",
+      "relevance": "high",
+      "excerpt": "消费者愿意为高蛋白低 GI 支付适度溢价，但不愿忍受蛋白粉质感；复合豆类+谷物膨化与酱香/茶香包衣口碑显著更高。"
+    },
+    {
+      "evidenceId": "ev_03",
+      "source": "食品工艺学：无油雾化调味与低 GI 鹰嘴豆/豌豆蛋白挤压工艺",
+      "url": "https://research.example.org/reports/non-fried-crisp-process-2026",
+      "claim": "双螺杆热风挤压搭配微糖浆锁粉工艺，可将单包 45g 净碳水控制在 10–11g、蛋白质提升至 9g，同时显著减少表面游离油脂与掉粉。",
+      "date": "2026-07-28",
+      "relevance": "high",
+      "excerpt": "立式撕口直倒袋（pour-pack）与一口尺寸（bite-size）可实现真正零手指接触食用。"
+    },
+    {
+      "evidenceId": "ev_04",
+      "source": "中国低 GI 食品认证与声称规范摘要",
+      "url": "https://research.example.org/reports/low-gi-standard-2026",
+      "claim": "标示“低 GI”需通过人体血糖生成指数实测（GI <= 55），不得暗示治疗糖尿病或替代医疗控糖方案。",
+      "date": "2026-05-19",
+      "relevance": "medium",
+      "excerpt": "原料配比微调后必须重新送检 GI 认证，研发周期需预留 6-8 周。"
+    }
+  ]
+}
